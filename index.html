@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title id="doc-title">Tia Earn 🦜 </title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Telegram WebApp SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- Google Fonts: Noto Sans Bengali & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --brand-color: #4fa819;
+            --canvas-bg: #f7f9fc;
+        }
+
+        body {
+            font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            background-color: var(--canvas-bg);
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        .font-num {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--brand-color) 0%, #166534 100%);
+        }
+
+        .brand-bg {
+            background-color: var(--brand-color) !important;
+        }
+
+        .brand-text {
+            color: var(--brand-color) !important;
+        }
+
+        .brand-border {
+            border-color: var(--brand-color) !important;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-backdrop {
+            transition: opacity 0.3s ease;
+        }
+        .modal-sheet {
+            transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .center-nav-btn {
+            box-shadow: 0 6px 20px rgba(79, 168, 25, 0.45);
+        }
+
+        /* Rotating Lighting Border Animation for Ad Network Cards */
+        @keyframes rotateBorderLight {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .ad-card-glow-wrap {
+            position: relative;
+            border-radius: 24px;
+            padding: 2.5px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        .ad-card-glow-wrap::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent 0%, transparent 55%, var(--glow-color, #22c55e) 80%, #ffffff 95%, transparent 100%);
+            animation: rotateBorderLight 3.2s linear infinite;
+            z-index: 0;
+        }
+
+        .ad-card-inner {
+            position: relative;
+            z-index: 1;
+            border-radius: 21.5px;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-24">
+
+    <!-- Main Container -->
+    <div id="main-wrapper" class="max-w-md mx-auto min-h-screen relative shadow-sm" style="background-color: var(--canvas-bg);">
+
+        <!-- Banned Overlay -->
+        <div id="banned-overlay" class="fixed inset-0 z-50 hidden bg-slate-900/95 text-white flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-16 h-16 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center mb-4">
+                <i data-lucide="shield-alert" class="w-9 h-9"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold">অ্যাকাউন্ট সাসপেন্ড করা হয়েছে</h2>
+            <p class="text-slate-300 text-sm mt-2">নিয়ম ভঙ্গ করার কারণে অ্যাডমিন আপনার অ্যাকাউন্টটি ব্যান করেছেন।</p>
+        </div>
+
+        <!-- Sticky Top User Header -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-4 py-3 flex items-center justify-between border-b border-slate-100">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full p-[2px] bg-gradient-to-tr from-[#4fa819] via-[#84cc16] to-[#16a34a] shrink-0">
+                    <div class="w-full h-full rounded-full bg-white overflow-hidden flex items-center justify-center">
+                        <img id="header-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Mytechadmin4&backgroundColor=dcfce7" alt="Profile" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h2 id="header-username" class="font-extrabold text-[15.5px] text-slate-900 leading-tight">@Mytechadmin4</h2>
+                        <span id="fb-sync-dot" title="Firebase Connected" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 mt-0.5 px-2.5 py-0.5 rounded-full bg-[#ecfdf5] border border-[#bbf7d0] text-[12.5px] font-bold">
+                        <span class="text-[#16a34a] font-extrabold font-num">৳ <span class="balance-bdt">0.00</span></span>
+                        <span class="text-slate-600 font-semibold font-num">($<span class="balance-usd">0.0000</span>)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Developer Contact Icon Button -->
+                <button onclick="openModal('dev-notice-modal')" title="Developer Contact" class="w-10 h-10 rounded-full bg-[#f0fdf4] border border-[#bbf7d0] flex items-center justify-center brand-text active:scale-95 transition shadow-xs">
+                    <i data-lucide="code-2" class="w-5 h-5 stroke-[2.3]"></i>
+                </button>
+
+                <!-- Notification Bell Button -> Opens Rules & Terms Modal -->
+                <button onclick="openModal('rules-modal')" title="কাজের নিয়ম ও শর্তাবলী" class="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 active:scale-95 transition shadow-xs relative">
+                    <i data-lucide="bell" class="w-5 h-5 stroke-[2.3]"></i>
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-white absolute top-2 right-2 animate-pulse"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ==================== 1. HOME TAB (হোম) ==================== -->
+        <main id="tab-home" class="tab-content active px-4 pt-4 space-y-4">
+
+            <!-- Main Green Balance Card -->
+            <div class="hero-gradient rounded-[24px] p-5 text-white relative overflow-hidden shadow-lg shadow-green-900/15">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-white/95 text-[15.5px] font-bold">আপনার মোট আয়</p>
+                        <h1 class="text-[38px] font-extrabold tracking-tight leading-tight mt-0.5 font-num">
+                            ৳ <span class="balance-bdt">0.00</span>
+                        </h1>
+                        <div class="inline-block bg-black/25 backdrop-blur-xs px-3 py-1 rounded-full text-[13px] font-bold text-white mt-1 font-num">
+                            USD ($<span class="balance-usd">0.0000</span>)
+                        </div>
+                    </div>
+
+                    <!-- Parrot SVG Illustration -->
+                    <div class="w-16 h-16 flex items-center justify-center transform -rotate-6">
+                        <svg viewBox="0 0 100 100" class="w-16 h-16 drop-shadow-md">
+                            <path d="M58 68 L85 88 L72 62 Z" fill="#15803d"/>
+                            <path d="M55 70 L78 92 L65 65 Z" fill="#22c55e"/>
+                            <ellipse cx="48" cy="48" rx="18" ry="25" transform="rotate(-18 48 48)" fill="#84cc16"/>
+                            <path d="M44 38 C58 38, 65 55, 58 68 C48 64, 42 52, 44 38 Z" fill="#4d7c0f"/>
+                            <circle cx="42" cy="24" r="13" fill="#84cc16"/>
+                            <path d="M31 20 C33 11, 46 10, 50 17 C43 18, 36 19, 31 20 Z" fill="#ef4444"/>
+                            <path d="M30 23 C22 23, 21 31, 28 32 C29 28, 30 25, 30 23 Z" fill="#f97316"/>
+                            <path d="M29 30 C25 31, 26 34, 30 33 Z" fill="#ea580c"/>
+                            <circle cx="37" cy="22" r="3" fill="#ffffff"/>
+                            <circle cx="36.5" cy="22" r="1.5" fill="#0f172a"/>
+                            <path d="M44 72 L40 80 M37 80 L44 80" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M54 71 L52 79 M49 79 L56 79" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Two Action Buttons inside Card -->
+                <div class="grid grid-cols-2 gap-3 mt-5">
+                    <button onclick="switchTab('tasks')" class="bg-white text-[#1e293b] font-bold py-3 px-4 rounded-2xl flex items-center justify-center gap-2 text-[15px] shadow-sm active:scale-95 transition">
+                        <span class="text-amber-500">⚡</span> কাজ করুন
+                    </button>
+                    <button onclick="switchTab('wallet')" class="bg-[#114b27] text-white font-bold py-3 px-4 rounded-2xl flex items-center justify-center gap-2 text-[15px] border border-white/10 active:scale-95 transition">
+                        <span>💵</span> টাকা তুলুন
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2 Stat Cards Row -->
+            <div class="grid grid-cols-2 gap-3.5">
+                <div class="bg-white rounded-[22px] p-4 border border-slate-200/70 shadow-xs">
+                    <div class="w-11 h-11 rounded-full bg-[#eff6ff] text-[#2563eb] flex items-center justify-center mb-3">
+                        <i data-lucide="user-plus" class="w-5 h-5 stroke-[2.3]"></i>
+                    </div>
+                    <p class="text-slate-600 text-[13.5px] font-bold">মোট রেফার</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mt-0.5 font-num total-refers">0</p>
+                </div>
+
+                <div class="bg-white rounded-[22px] p-4 border border-slate-200/70 shadow-xs">
+                    <div class="w-11 h-11 rounded-full bg-[#fefce8] text-[#d97706] flex items-center justify-center mb-3">
+                        <i data-lucide="trending-up" class="w-5 h-5 stroke-[2.3]"></i>
+                    </div>
+                    <p class="text-slate-600 text-[13.5px] font-bold">আজকের অ্যাড ভিউ</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mt-0.5 font-num today-ads">0</p>
+                </div>
+            </div>
+
+            <!-- Refer Friends Banner Card -> Opens Dedicated Refer Page -->
+            <div onclick="switchTab('refer')" class="bg-white rounded-[22px] p-4 border border-slate-200/70 shadow-xs flex items-center justify-between cursor-pointer active:scale-[0.99] transition">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-[#ecfdf5] border border-[#bbf7d0] text-[#16a34a] flex items-center justify-center shrink-0">
+                        <i data-lucide="users" class="w-6 h-6 stroke-[2.2]"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-[16.5px] text-slate-900">বন্ধুদের রেফার করুন</h3>
+                        <p class="text-slate-600 text-[13px] font-semibold">প্রতি রেফারে <span class="font-num text-[#16a34a] font-extrabold">৳<span id="home-per-refer">20</span></span> বোনাস</p>
+                    </div>
+                </div>
+                <div class="w-9 h-9 rounded-full bg-[#ecfdf5] text-[#16a34a] flex items-center justify-center shrink-0">
+                    <i data-lucide="chevron-right" class="w-5 h-5 stroke-[2.5]"></i>
+                </div>
+            </div>
+
+            <!-- Refer Target Rewards Section (Dynamic from Firebase) -->
+            <div class="bg-white rounded-[24px] p-4 border border-slate-200/70 shadow-xs space-y-3.5">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">🎯</span>
+                        <h3 class="font-extrabold text-[17.5px] text-slate-900">রেফার টার্গেট রিওয়ার্ড</h3>
+                    </div>
+                    <p class="text-slate-600 text-[13px] font-semibold mt-0.5">টার্গেট পূরণ করলেই সাথে সাথে ব্যালেন্সে বোনাস ক্লেইম করুন</p>
+                </div>
+
+                <div id="refer-targets-container" class="space-y-3">
+                    <!-- Rendered dynamically from Firebase -->
+                </div>
+            </div>
+        </main>
+
+        <!-- ==================== 2. ADS TAB (অ্যাড) ==================== -->
+        <main id="tab-ads" class="tab-content px-4 pt-4 space-y-4">
+            <div>
+                <h1 class="text-[21px] font-extrabold text-slate-900">অ্যাড নেটওয়ার্ক</h1>
+                <p class="text-slate-600 text-[13.5px] font-semibold mt-0.5 leading-snug">প্রিমিয়াম অ্যাড দেখে প্রতিদিন আনলিমিটেড আয় করুন। ১০০% গ্যারান্টেড পেমেন্ট!</p>
+            </div>
+
+            <!-- Today's Target Card -->
+            <div class="bg-white rounded-[22px] p-4 border border-slate-200/70 shadow-xs flex items-center justify-between">
+                <div>
+                    <p class="text-slate-600 text-[13.5px] font-bold">আজকের টার্গেট সম্পন্ন</p>
+                    <p class="text-[28px] font-extrabold text-slate-900 font-num mt-0.5"><span id="total-ad-progress">0</span>/<span id="total-ad-max">120</span></p>
+                </div>
+                <div class="w-12 h-12 rounded-full bg-[#ecfdf5] text-[#16a34a] flex items-center justify-center">
+                    <i data-lucide="trophy" class="w-6 h-6 stroke-[2.3]"></i>
+                </div>
+            </div>
+
+            <!-- 4 Ad Networks Together in a Premium 2x2 Grid with Rotating Lighting Border & Gradient -->
+            <div class="grid grid-cols-2 gap-3.5">
+                <!-- Monetag Ads -->
+                <div class="ad-card-glow-wrap" style="--glow-color: #2563eb;">
+                    <div id="ad-card-monetag" class="ad-card-inner p-3.5 flex flex-col justify-between transition-all duration-300" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);">
+                        <span class="self-end px-2.5 py-0.5 rounded-full bg-white/85 border border-slate-200/60 text-[#16a34a] text-[10.5px] font-extrabold shadow-2xs">High CPM</span>
+                        <div class="flex flex-col items-center text-center my-3">
+                            <div id="ad-icon-monetag" class="w-12 h-12 rounded-full bg-white/95 text-[#2563eb] shadow-2xs flex items-center justify-center mb-2.5 overflow-hidden">
+                                <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                            </div>
+                            <h3 class="font-extrabold text-[15.5px] text-slate-900 font-num">Monetag Ads</h3>
+                            <p class="text-slate-700 text-[12.5px] font-bold mt-0.5">প্রতি ভিউ ৳ <span id="monetag-rate-label" class="font-num">0.02</span></p>
+                            <p class="text-slate-600 text-[12px] font-bold mt-1">লিমিট: <span id="monetag-count" class="font-num">0</span>/<span id="monetag-limit-label" class="font-num">30</span></p>
+                        </div>
+                        <button onclick="watchAd('monetag', 'Monetag Ads')" class="brand-bg w-full py-2.5 rounded-full text-white font-extrabold text-[13.5px] shadow-xs active:scale-95 transition">
+                            অ্যাড দেখুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gigapub Ads -->
+                <div class="ad-card-glow-wrap" style="--glow-color: #ea580c;">
+                    <div id="ad-card-gigapub" class="ad-card-inner p-3.5 flex flex-col justify-between transition-all duration-300" style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);">
+                        <span class="self-end px-2.5 py-0.5 rounded-full bg-white/85 border border-slate-200/60 text-[#d97706] text-[10.5px] font-extrabold shadow-2xs">Fast Load</span>
+                        <div class="flex flex-col items-center text-center my-3">
+                            <div id="ad-icon-gigapub" class="w-12 h-12 rounded-full bg-white/95 text-[#ea580c] shadow-2xs flex items-center justify-center mb-2.5 overflow-hidden">
+                                <i data-lucide="rocket" class="w-5 h-5 stroke-[2.2]"></i>
+                            </div>
+                            <h3 class="font-extrabold text-[15.5px] text-slate-900 font-num">Gigapub Ads</h3>
+                            <p class="text-slate-700 text-[12.5px] font-bold mt-0.5">প্রতি ভিউ ৳ <span id="gigapub-rate-label" class="font-num">0.01</span></p>
+                            <p class="text-slate-600 text-[12px] font-bold mt-1">লিমিট: <span id="gigapub-count" class="font-num">0</span>/<span id="gigapub-limit-label" class="font-num">30</span></p>
+                        </div>
+                        <button onclick="watchAd('gigapub', 'Gigapub Ads')" class="brand-bg w-full py-2.5 rounded-full text-white font-extrabold text-[13.5px] shadow-xs active:scale-95 transition">
+                            অ্যাড দেখুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Adsgram Ads -->
+                <div class="ad-card-glow-wrap" style="--glow-color: #7c3aed;">
+                    <div id="ad-card-adsgram" class="ad-card-inner p-3.5 flex flex-col justify-between transition-all duration-300" style="background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);">
+                        <span class="self-end px-2.5 py-0.5 rounded-full bg-white/85 border border-slate-200/60 text-[#7e22ce] text-[10.5px] font-extrabold shadow-2xs">Telegram Best</span>
+                        <div class="flex flex-col items-center text-center my-3">
+                            <div id="ad-icon-adsgram" class="w-12 h-12 rounded-full bg-white/95 text-[#7c3aed] shadow-2xs flex items-center justify-center mb-2.5 overflow-hidden">
+                                <i data-lucide="send" class="w-5 h-5 stroke-[2.2]"></i>
+                            </div>
+                            <h3 class="font-extrabold text-[15.5px] text-slate-900 font-num">Adsgram Ads</h3>
+                            <p class="text-slate-700 text-[12.5px] font-bold mt-0.5">প্রতি ভিউ ৳ <span id="adsgram-rate-label" class="font-num">0.05</span></p>
+                            <p class="text-slate-600 text-[12px] font-bold mt-1">লিমিট: <span id="adsgram-count" class="font-num">0</span>/<span id="adsgram-limit-label" class="font-num">30</span></p>
+                        </div>
+                        <button onclick="watchAd('adsgram', 'Adsgram Ads')" class="brand-bg w-full py-2.5 rounded-full text-white font-extrabold text-[13.5px] shadow-xs active:scale-95 transition">
+                            অ্যাড দেখুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Adsterra Ads -->
+                <div class="ad-card-glow-wrap" style="--glow-color: #e11d48;">
+                    <div id="ad-card-adsterra" class="ad-card-inner p-3.5 flex flex-col justify-between transition-all duration-300" style="background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);">
+                        <span class="self-end px-2.5 py-0.5 rounded-full bg-white/85 border border-slate-200/60 text-[#e11d48] text-[10.5px] font-extrabold shadow-2xs">Direct Link</span>
+                        <div class="flex flex-col items-center text-center my-3">
+                            <div id="ad-icon-adsterra" class="w-12 h-12 rounded-full bg-white/95 text-[#e11d48] shadow-2xs flex items-center justify-center mb-2.5 overflow-hidden">
+                                <i data-lucide="globe" class="w-5 h-5 stroke-[2.2]"></i>
+                            </div>
+                            <h3 class="font-extrabold text-[15.5px] text-slate-900 font-num">Adsterra Ads</h3>
+                            <p class="text-slate-700 text-[12.5px] font-bold mt-0.5">প্রতি ভিউ ৳ <span id="adsterra-rate-label" class="font-num">0.05</span></p>
+                            <p class="text-slate-600 text-[12px] font-bold mt-1">লিমিট: <span id="adsterra-count" class="font-num">0</span>/<span id="adsterra-limit-label" class="font-num">30</span></p>
+                        </div>
+                        <button onclick="watchAd('adsterra', 'Adsterra Ads')" class="brand-bg w-full py-2.5 rounded-full text-white font-extrabold text-[13.5px] shadow-xs active:scale-95 transition">
+                            অ্যাড দেখুন
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==================== 3. TASKS TAB (কাজ) ==================== -->
+        <main id="tab-tasks" class="tab-content px-4 pt-4 space-y-4">
+            <div class="hero-gradient rounded-[22px] p-5 text-white shadow-md shadow-green-900/10">
+                <div class="flex items-center gap-2">
+                    <span class="text-amber-300 text-xl">⚡</span>
+                    <h2 class="text-[20px] font-bold">মাইক্রো টাস্ক</h2>
+                </div>
+                <p class="text-white/90 text-[13px] mt-1.5 leading-relaxed">
+                    সহজ সোশ্যাল মিডিয়া কাজগুলো সম্পন্ন করে স্ক্রিনশট জমা দিন এবং জিতে নিন আকর্ষণীয় রিওয়ার্ড।
+                </p>
+            </div>
+
+            <h3 class="font-bold text-[17px] text-slate-900 pt-1">উপলব্ধ কাজের তালিকা</h3>
+
+            <div id="micro-tasks-list" class="space-y-3">
+                <!-- Rendered dynamically from Firebase -->
+            </div>
+        </main>
+
+        <!-- ==================== 4. WALLET TAB (ওয়ালেট) ==================== -->
+        <main id="tab-wallet" class="tab-content px-4 pt-4 space-y-4">
+            <div class="grid grid-cols-2 gap-3.5">
+                <div class="bg-white rounded-[22px] p-4 border border-slate-100 shadow-xs text-center flex flex-col items-center">
+                    <div class="w-11 h-11 rounded-full bg-[#ecfdf5] text-slate-800 flex items-center justify-center mb-2">
+                        <i data-lucide="banknote" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-slate-500 text-[12.5px] font-medium">মিনিমাম উইথড্র</p>
+                    <p class="text-[20px] font-extrabold brand-text mt-0.5 font-num">৳ <span id="wallet-min-withdraw">50</span></p>
+                </div>
+
+                <div class="bg-white rounded-[22px] p-4 border border-slate-100 shadow-xs text-center flex flex-col items-center">
+                    <div class="w-11 h-11 rounded-full bg-[#eff6ff] text-[#2563eb] flex items-center justify-center mb-2">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-slate-500 text-[12.5px] font-medium">প্রতি রেফারে</p>
+                    <p class="text-[20px] font-extrabold text-[#2563eb] mt-0.5 font-num">৳ <span id="wallet-per-refer">20.00</span></p>
+                </div>
+            </div>
+
+            <!-- Withdraw Condition Box -->
+            <div class="bg-white rounded-[22px] p-4 border border-[#bbf7d0] shadow-xs">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2 font-bold text-[14px] text-slate-800">
+                        <i data-lucide="users" class="w-4 h-4 text-slate-700"></i>
+                        <span>উইথড্র শর্ত (<span class="min-refer-req font-num">999</span>টি রেফার)</span>
+                    </div>
+                    <span class="brand-text font-bold text-[13px] font-num"><span class="total-refers">0</span> / <span class="min-refer-req">999</span> রেফার</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full my-2.5 overflow-hidden">
+                    <div id="wallet-refer-bar" class="h-full brand-bg w-0 rounded-full transition-all duration-300"></div>
+                </div>
+                <div class="flex items-center justify-between text-[12.5px]">
+                    <span id="wallet-refer-remaining" class="text-slate-500">আর 999টি রেফার প্রয়োজন</span>
+                    <button onclick="switchTab('refer')" class="brand-text font-bold flex items-center gap-1">
+                        রেফার করুন <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Withdraw Form Card -->
+            <div class="bg-white rounded-[24px] p-4 border border-slate-100 shadow-xs space-y-4">
+                <div>
+                    <h3 class="font-bold text-[16px] text-slate-900 mb-3">পেমেন্ট মেথড নির্বাচন করুন</h3>
+                    <div class="grid grid-cols-3 gap-2.5" id="payment-methods">
+                        <button type="button" onclick="selectMethod('bKash', this)" class="method-btn py-3 rounded-2xl font-bold text-[14px] brand-bg text-white border brand-border transition">
+                            bKash
+                        </button>
+                        <button type="button" onclick="selectMethod('Nagad', this)" class="method-btn py-3 rounded-2xl font-bold text-[14px] bg-[#f0fdf4] text-[#16a34a] border border-[#bbf7d0] transition">
+                            Nagad
+                        </button>
+                        <button type="button" onclick="selectMethod('Binance', this)" class="method-btn py-3 rounded-2xl font-bold text-[14px] bg-[#f0fdf4] text-[#16a34a] border border-[#bbf7d0] transition">
+                            Binance
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="text-slate-600 font-semibold text-[13.5px] mb-2.5">উত্তোলনের পরিমাণ</p>
+                    <div class="grid grid-cols-3 gap-2.5" id="amount-options">
+                        <!-- Rendered dynamically from Firebase -->
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-600 font-semibold text-[13.5px] mb-2">অ্যাকাউন্ট নাম্বার (Personal)</label>
+                    <input id="account-number" type="text" placeholder="01XXXXXXXXX" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-white text-slate-800 font-num text-[15px] focus:outline-none focus:border-[#4fa819]">
+                </div>
+
+                <!-- Charge Calculation Box -->
+                <div class="rounded-2xl border border-slate-100 bg-[#fafbfd] p-3.5 space-y-1.5 text-[14px]">
+                    <div class="flex justify-between items-center text-slate-600">
+                        <span>চার্জ (<span id="wallet-charge-percent" class="font-num">10</span>%):</span>
+                        <span class="font-semibold text-slate-800 font-num">- ৳ <span id="withdraw-charge">5.00</span></span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold brand-text">আপনি পাবেন:</span>
+                        <span class="font-extrabold brand-text text-[16px] font-num">৳ <span id="withdraw-receive">45.00</span></span>
+                    </div>
+                </div>
+
+                <button onclick="submitWithdraw()" class="brand-bg w-full py-3.5 rounded-full text-white font-bold text-[15.5px] shadow-md shadow-green-600/20 active:scale-[0.98] transition">
+                    উইথড্র রিকোয়েস্ট পাঠান
+                </button>
+            </div>
+
+            <!-- Withdraw History Section -->
+            <div class="pt-1">
+                <h3 class="font-bold text-[17px] text-slate-900 mb-3">উইথড্র হিস্টোরি</h3>
+                <div id="withdraw-history-box" class="bg-white rounded-[22px] p-8 border border-slate-100 shadow-xs text-center text-slate-400 text-[14px]">
+                    হিস্টোরি নেই
+                </div>
+            </div>
+        </main>
+
+        <!-- ==================== 5. PROFILE TAB (প্রোফাইল) ==================== -->
+        <main id="tab-profile" class="tab-content px-4 pt-4 space-y-4">
+            <div class="bg-[#f2fbf5] rounded-[24px] p-6 border border-[#bbf7d0] text-center flex flex-col items-center">
+                <div class="w-20 h-20 rounded-full p-[3px] bg-gradient-to-tr from-[#4fa819] via-[#84cc16] to-[#16a34a] mb-3 shadow-sm">
+                    <div class="w-full h-full rounded-full bg-white overflow-hidden">
+                        <img id="profile-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Mytechadmin4&backgroundColor=dcfce7" alt="Profile" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <h2 id="profile-name" class="text-[22px] font-extrabold text-slate-900">Admin Akash</h2>
+                <p id="profile-username" class="text-[#16a34a] font-bold text-[14.5px] mt-0.5">@Mytechadmin4</p>
+                <div class="mt-3 px-4 py-1.5 rounded-full bg-white border border-[#bbf7d0] text-[#16a34a] font-bold text-[13px] font-num">
+                    আইডি: <span id="profile-id">6080955585</span>
+                </div>
+            </div>
+
+            <!-- 6 Stats Grid (2x3) -->
+            <div class="grid grid-cols-3 gap-2.5">
+                <div class="bg-white rounded-[20px] p-3.5 border border-slate-100 shadow-xs text-center relative overflow-hidden">
+                    <div class="h-1 w-14 brand-bg rounded-b-full mx-auto absolute top-0 left-0 right-0"></div>
+                    <div class="text-xl mt-1">💰</div>
+                    <p class="text-slate-500 text-[11.5px] font-medium mt-1.5">মোট ব্যালেন্স</p>
+                    <p class="brand-text font-extrabold text-[15px] mt-0.5 font-num">৳ <span class="balance-bdt">0.00</span></p>
+                </div>
+
+                <div class="bg-white rounded-[20px] p-3.5 border border-slate-100 shadow-xs text-center relative overflow-hidden">
+                    <div class="h-1 w-14 brand-bg rounded-b-full mx-auto absolute top-0 left-0 right-0"></div>
+                    <div class="text-xl mt-1">💵</div>
+                    <p class="text-slate-500 text-[11.5px] font-medium mt-1.5">টোটাল ডলার</p>
+                    <p class="brand-text font-extrabold text-[15px] mt-0.5 font-num">$<span class="balance-usd">0.0000</span></p>
+                </div>
+
+                <div class="bg-white rounded-[20px] p-3.5 border border-slate-100 shadow-xs text-center relative overflow-hidden">
+                    <div class="h-1 w-14 brand-bg rounded-b-full mx-auto absolute top-0 left-0 right-0"></div>
+                    <div class="text-xl mt-1">👥</div>
+                    <p class="text-slate-500 text-[11.5px] font-medium mt-1.5">টোটাল রেফার</p>
+                    <p class="brand-text font-extrabold text-[15px] mt-0.5 font-num total-refers">0</p>
+                </div>
+
+                <div class="bg-white rounded-[20px] p-3.5 border border-slate-100 shadow-xs text-center relative overflow-hidden">
+                    <div class="h-1 w-14 brand-bg rounded-b-full mx-auto absolute top-0 left-0 right-0"></div>
+                    <div class="text-xl mt-1">🎯</div>
+                    <p class="text-slate-500 text-[11.5px] font-medium mt-1.5">টোটাল টাস্ক</p>
+                    <p id="total-tasks-count" class="brand-text font-extrabold text-[15px] mt-0.5 font-num">0</p>
+                </div>
+
+                <div class="bg-white rounded-[20px] p-3.5 border border-slate-100 shadow-xs text-center relative overflow-hidden">
+                    <div class="h-1 w-14 brand-bg rounded-b-full mx-auto absolute top-0 left-0 right-0"></div>
+                    <div class="text-xl mt-1">💳</div>
+                    <p class="text-slate-500 text-[11.5px] font-medium mt-1.5">টোটাল উইথড্র</p>
+                    <p class="brand-text font-extrabold text-[15px] mt-0.5 font-num">৳ <span id="total-withdrawn">0.00</span></p>
+                </div>
+
+                <div class="bg-white rounded-[20px] p-3.5 border border-slate-100 shadow-xs text-center relative overflow-hidden">
+                    <div class="h-1 w-14 brand-bg rounded-b-full mx-auto absolute top-0 left-0 right-0"></div>
+                    <div class="text-xl mt-1">📺</div>
+                    <p class="text-slate-500 text-[11.5px] font-medium mt-1.5">টোটাল বিজ্ঞাপন</p>
+                    <p class="brand-text font-extrabold text-[15px] mt-0.5 font-num today-ads">0</p>
+                </div>
+            </div>
+
+            <button onclick="openModal('rules-modal')" class="w-full py-4 px-5 rounded-[20px] bg-[#f0fdf4] border border-[#bbf7d0] brand-text font-bold text-[15.5px] flex items-center justify-center gap-2.5 active:scale-[0.99] transition">
+                <span class="text-lg">📖</span>
+                <span>কাজের নিয়ম ও শর্তাবলী</span>
+            </button>
+        </main>
+
+        <!-- ==================== 6. REFER TAB (রেফার পেজ) ==================== -->
+        <main id="tab-refer" class="tab-content px-4 pt-4 space-y-4">
+            <!-- Top Refer Link & Share Card -->
+            <div class="bg-white rounded-[24px] p-5 border border-slate-200/70 shadow-xs text-center space-y-3.5">
+                <h2 class="text-[22px] font-extrabold text-slate-900">বন্ধুদের রেফার করুন</h2>
+                <p class="text-slate-600 text-[13.5px] font-semibold leading-relaxed px-1">
+                    প্রতি সফল রেফারে ইনস্ট্যান্ট বোনাস লাভ করুন এবং বন্ধুদের যুক্ত করে টার্গেট পূরণ করুন!
+                </p>
+
+                <!-- Referral URL Display Box -->
+                <div class="px-4 py-3.5 rounded-2xl bg-[#f8fafc] border border-slate-200/90 text-slate-900 font-bold text-[13.5px] font-num truncate select-all">
+                    <span id="refer-link-display">https://t.me/Tai_pakhi_bot?start=ref_6080955585</span>
+                </div>
+
+                <!-- Copy Link & Share Buttons -->
+                <div class="grid grid-cols-2 gap-3 pt-0.5">
+                    <button onclick="copyReferLink()" class="brand-bg py-3.5 px-4 rounded-2xl text-white font-extrabold text-[15px] shadow-xs active:scale-95 transition">
+                        কপি লিংক
+                    </button>
+                    <button onclick="shareReferLink()" class="py-3.5 px-4 rounded-2xl bg-[#ecfdf5] border border-[#bbf7d0] brand-text font-extrabold text-[15px] active:scale-95 transition">
+                        শেয়ার করুন
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3-Tier Referral Commission Cards (Level 1, 2, 3) -->
+            <div class="grid grid-cols-3 gap-2.5">
+                <div class="bg-white rounded-[20px] p-3.5 border border-slate-200/70 shadow-xs text-center">
+                    <p class="text-slate-700 font-extrabold text-[13.5px]">লেভেল ১</p>
+                    <p class="brand-text font-extrabold text-[22px] font-num my-0.5">8%</p>
+                    <p class="text-slate-500 text-[12px] font-bold">ডাইরেক্ট</p>
+                </div>
+
+                <div class="bg-white rounded-[20px] p-3.5 border border-slate-200/70 shadow-xs text-center">
+                    <p class="text-slate-700 font-extrabold text-[13.5px]">লেভেল ২</p>
+                    <p class="brand-text font-extrabold text-[22px] font-num my-0.5">5%</p>
+                    <p class="text-slate-500 text-[12px] font-bold">২য় স্তর</p>
+                </div>
+
+                <div class="bg-white rounded-[20px] p-3.5 border border-slate-200/70 shadow-xs text-center">
+                    <p class="text-slate-700 font-extrabold text-[13.5px]">লেভেল ৩</p>
+                    <p class="brand-text font-extrabold text-[22px] font-num my-0.5">3%</p>
+                    <p class="text-slate-500 text-[12px] font-bold">৩য় স্তর</p>
+                </div>
+            </div>
+
+            <!-- Referral History Card -->
+            <div class="bg-white rounded-[24px] p-4 border border-slate-200/70 shadow-xs space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-lg">📋</span>
+                            <h3 class="font-extrabold text-[17px] text-slate-900">আপনার রেফারেল হিস্ট্রি</h3>
+                        </div>
+                        <p class="text-slate-500 text-[12.5px] font-semibold mt-0.5">যারা আপনার লিংকের মাধ্যমে একাউন্ট খুলেছে</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-[#ecfdf5] border border-[#bbf7d0] brand-text font-extrabold text-[12.5px] shrink-0">
+                        মোট: <span class="total-refers font-num">0</span> জন
+                    </span>
+                </div>
+
+                <div id="refer-history-list" class="py-8 text-center">
+                    <div class="text-3xl mb-2">👥</div>
+                    <p class="text-slate-600 font-bold text-[13.5px] leading-relaxed">
+                        এখনও পর্যন্ত কোনো রেফারেল নেই!<br>আপনার লিংক বন্ধুদের সাথে শেয়ার করুন।
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+        <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-slate-100 px-2 pt-2 pb-3 z-40 shadow-[0_-4px_20px_rgba(0,0,0,0.03)]">
+            <div class="grid grid-cols-5 items-end relative">
+                <button onclick="switchTab('home')" id="nav-home" class="nav-item active flex flex-col items-center justify-center gap-1 brand-text transition">
+                    <i data-lucide="home" class="w-5 h-5 stroke-[2.2]"></i>
+                    <span class="text-[11.5px] font-bold">হোম</span>
+                </button>
+
+                <button onclick="switchTab('ads')" id="nav-ads" class="nav-item flex flex-col items-center justify-center gap-1 text-slate-500 transition">
+                    <i data-lucide="play-square" class="w-5 h-5 stroke-[2]"></i>
+                    <span class="text-[11.5px] font-semibold">অ্যাড</span>
+                </button>
+
+                <div class="flex flex-col items-center justify-center relative">
+                    <button onclick="switchTab('tasks')" id="nav-tasks" class="brand-bg w-14 h-14 -mt-8 rounded-full border-4 border-white text-white flex items-center justify-center center-nav-btn active:scale-95 transition">
+                        <i data-lucide="chevrons-up" class="w-6 h-6 stroke-[2.5]"></i>
+                    </button>
+                    <span id="nav-tasks-label" class="text-[11.5px] font-semibold text-slate-500 mt-1">কাজ</span>
+                </div>
+
+                <button onclick="switchTab('wallet')" id="nav-wallet" class="nav-item flex flex-col items-center justify-center gap-1 text-slate-500 transition">
+                    <i data-lucide="wallet" class="w-5 h-5 stroke-[2]"></i>
+                    <span class="text-[11.5px] font-semibold">ওয়ালেট</span>
+                </button>
+
+                <button onclick="switchTab('profile')" id="nav-profile" class="nav-item flex flex-col items-center justify-center gap-1 text-slate-500 transition">
+                    <i data-lucide="user" class="w-5 h-5 stroke-[2]"></i>
+                    <span class="text-[11.5px] font-semibold">প্রোফাইল</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ==================== MODAL 1: RULES & TERMS ==================== -->
+        <div id="rules-modal" class="fixed inset-0 z-50 hidden">
+            <div onclick="closeModal('rules-modal')" class="modal-backdrop absolute inset-0 bg-slate-900/50 backdrop-blur-[2px]"></div>
+            <div class="modal-sheet absolute bottom-0 left-0 right-0 max-w-md mx-auto bg-white rounded-t-[28px] p-5 pb-8 shadow-2xl max-h-[85vh] overflow-y-auto">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <h3 class="text-[19px] font-bold text-slate-900">নিয়ম ও শর্তাবলী</h3>
+                    <button onclick="closeModal('rules-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="divide-y divide-slate-100 mt-2">
+                    <div class="py-3.5 flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-lg brand-bg text-white font-bold flex items-center justify-center shrink-0 mt-0.5 font-num">1</div>
+                        <div>
+                            <h4 class="font-bold text-[15px] text-slate-900">অ্যাড দেখার নিয়ম</h4>
+                            <p class="text-slate-500 text-[13px] mt-0.5 leading-relaxed">প্রতিটি অ্যাড সম্পূর্ণ দেখতে হবে (অন্তত ১২ সেকেন্ড)। অ্যাড স্কিপ করলে পয়েন্ট যোগ হবে না।</p>
+                        </div>
+                    </div>
+
+                    <div class="py-3.5 flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-lg brand-bg text-white font-bold flex items-center justify-center shrink-0 mt-0.5 font-num">2</div>
+                        <div>
+                            <h4 class="font-bold text-[15px] text-slate-900">ভিপিএন (VPN) নিষিদ্ধ</h4>
+                            <p class="text-slate-500 text-[13px] mt-0.5 leading-relaxed">আমাদের অ্যাপে কাজ করার জন্য কোনো প্রকার VPN বা Proxy ব্যবহার সম্পূর্ণ নিষিদ্ধ।</p>
+                        </div>
+                    </div>
+
+                    <div class="py-3.5 flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-lg brand-bg text-white font-bold flex items-center justify-center shrink-0 mt-0.5 font-num">3</div>
+                        <div>
+                            <h4 class="font-bold text-[15px] text-slate-900">একাউন্ট পলিসি</h4>
+                            <p class="text-slate-500 text-[13px] mt-0.5 leading-relaxed">একটি ডিভাইসে শুধুমাত্র একটি একাউন্ট তৈরি করতে পারবেন।</p>
+                        </div>
+                    </div>
+
+                    <div class="py-3.5 flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-lg brand-bg text-white font-bold flex items-center justify-center shrink-0 mt-0.5 font-num">4</div>
+                        <div>
+                            <h4 class="font-bold text-[15px] text-slate-900">রেফারেল নিয়ম</h4>
+                            <p class="text-slate-500 text-[13px] mt-0.5 leading-relaxed">ফেক রেফার করা কঠোরভাবে নিষিদ্ধ। সঠিক রেফার করলেই রিওয়ার্ড পাবেন।</p>
+                        </div>
+                    </div>
+
+                    <div class="py-3.5 flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-lg brand-bg text-white font-bold flex items-center justify-center shrink-0 mt-0.5 font-num">5</div>
+                        <div>
+                            <h4 class="font-bold text-[15px] text-slate-900">পেমেন্ট রিকোয়েস্ট</h4>
+                            <p class="text-slate-500 text-[13px] mt-0.5 leading-relaxed">মিনিমাম উইথড্র অ্যামাউন্ট হওয়ার পর বিকাশ, নগদ বা বাইনান্সে রিকোয়েস্ট দিতে পারবেন।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MODAL 2: TASK SUBMISSION ==================== -->
+        <div id="task-modal" class="fixed inset-0 z-50 hidden">
+            <div onclick="closeModal('task-modal')" class="modal-backdrop absolute inset-0 bg-slate-900/50 backdrop-blur-[2px]"></div>
+            <div class="modal-sheet absolute bottom-0 left-0 right-0 max-w-md mx-auto bg-white rounded-t-[28px] p-5 pb-8 shadow-2xl">
+                <div class="flex items-center justify-between pb-3">
+                    <h3 id="modal-task-title" class="text-[19px] font-bold text-slate-900">Telegram জয়েন্ট করুন</h3>
+                    <button onclick="closeModal('task-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="space-y-4 mt-2">
+                    <div class="px-4 py-3 rounded-2xl bg-[#f0fdf4] border border-[#bbf7d0] flex items-center justify-between">
+                        <span class="text-[#16a34a] font-bold text-[14px]">পুরস্কারের পরিমাণ:</span>
+                        <span id="modal-task-reward" class="brand-text font-extrabold text-[17px] font-num">+৳ 500.00</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-800 font-bold text-[14px] mb-1.5">কাজের নিয়ম ও বিবরণ:</label>
+                        <div id="modal-task-desc" class="px-4 py-3 rounded-2xl bg-[#f8fafc] border border-slate-200 text-slate-700 text-[14px]">
+                            Telegram জয়েন্ট করুন
+                        </div>
+                    </div>
+
+                    <a id="modal-task-url" href="https://t.me/telegram" target="_blank" class="w-full py-3 px-4 rounded-2xl bg-[#f0fdf4] border border-[#bbf7d0] brand-text font-bold text-[14.5px] flex items-center justify-center gap-2 active:scale-[0.99] transition">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        <span>কাজের লিংকে গিয়ে সম্পন্ন করুন</span>
+                    </a>
+
+                    <div>
+                        <label class="block text-slate-800 font-bold text-[14px] mb-1.5">কাজের স্ক্রিনশট প্রুফ দিন:</label>
+                        <label for="proof-upload" class="border-2 border-dashed border-slate-300 rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:border-[#4fa819] transition bg-[#fafbfd]">
+                            <i data-lucide="image" class="w-8 h-8 text-slate-400 mb-2"></i>
+                            <span id="upload-label-text" class="text-slate-500 text-[13.5px] font-medium">স্ক্রিনশট নির্বাচন করতে এখানে চাপুন</span>
+                            <input id="proof-upload" type="file" accept="image/*" class="hidden" onchange="handleFileSelect(this)">
+                        </label>
+                    </div>
+
+                    <button id="submit-proof-btn" onclick="submitTaskProof()" class="brand-bg w-full py-3.5 rounded-full text-white font-extrabold text-[15px] shadow-md shadow-green-600/20 active:scale-[0.98] transition">
+                        প্রমাণ জমা দিন (Submit Proof)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MODAL 3: DEVELOPER NOTICE MODAL ==================== -->
+        <div id="dev-notice-modal" class="fixed inset-0 z-50 hidden">
+            <div onclick="closeModal('dev-notice-modal')" class="modal-backdrop absolute inset-0 bg-slate-900/60 backdrop-blur-[2px]"></div>
+            <div class="modal-sheet absolute bottom-0 left-0 right-0 max-w-md mx-auto bg-white rounded-t-[28px] p-6 pb-8 shadow-2xl">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-[#ecfdf5] brand-text flex items-center justify-center">
+                            <i data-lucide="megaphone" class="w-4 h-4 stroke-[2.5]"></i>
+                        </span>
+                        <h3 class="text-[19px] font-extrabold text-slate-900">গুরুত্বপূর্ণ নোটিশ</h3>
+                    </div>
+                    <button onclick="closeModal('dev-notice-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="mt-4 space-y-4">
+                    <div class="p-4 rounded-2xl bg-[#f0fdf4] border border-[#bbf7d0] text-slate-800 space-y-2">
+                        <p class="font-extrabold text-[15.5px] text-[#15803d]">🚀 এমন প্রফেশনাল টেলিগ্রাম মিনি অ্যাপ ও ওয়েবসাইট বানাতে চান?</p>
+                        <p class="text-[13.5px] font-semibold text-slate-700 leading-relaxed">
+                            আপনার নিজের ব্র্যান্ডের নামে এইরকম আর্নিং টেলিগ্রাম মিনি অ্যাপ, অ্যাড নেটওয়ার্ক ইন্টিগ্রেশন এবং অ্যাডমিন প্যানেলসহ কম খরচে তৈরি করে নিতে নিচের লিংকে ক্লিক করে ডেভেলপারের সাথে যোগাযোগ করুন।
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full brand-bg text-white flex items-center justify-center font-extrabold">
+                                <i data-lucide="code-2" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-[12px] text-slate-500 font-bold">Developer Telegram</p>
+                                <p class="text-[15px] font-extrabold text-slate-900 font-num">@siyam_vai47</p>
+                            </div>
+                        </div>
+                        <button onclick="copyDevLink()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-[12.5px] font-extrabold active:scale-95 transition">
+                            কপি লিংক
+                        </button>
+                    </div>
+
+                    <a href="https://t.me/siyam_vai47" target="_blank" class="brand-bg w-full py-3.5 rounded-full text-white font-extrabold text-[15.5px] shadow-md shadow-green-600/20 flex items-center justify-center gap-2 active:scale-[0.98] transition">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>ডেভেলপারের সাথে যোগাযোগ করুন</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== AD WATCHING OVERLAY (12 Seconds Timer) ==================== -->
+        <div id="ad-timer-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-5">
+            <div class="bg-white rounded-[24px] p-6 max-w-xs w-full text-center shadow-2xl">
+                <div class="w-16 h-16 rounded-full bg-[#f0fdf4] brand-text flex items-center justify-center mx-auto mb-3 animate-pulse">
+                    <i data-lucide="tv" class="w-8 h-8"></i>
+                </div>
+                <h3 id="ad-modal-title" class="font-bold text-[18px] text-slate-900">বিজ্ঞাপন চলছে...</h3>
+                <p class="text-slate-500 text-[13px] mt-1">বোনাস পেতে অনুগ্রহ করে সম্পূর্ণ সময় অপেক্ষা করুন</p>
+                <div class="text-3xl font-extrabold brand-text my-4 font-num">
+                    <span id="ad-countdown">12</span>s
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="ad-progress-bar" class="h-full brand-bg transition-all duration-1000" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== AD BLOCKER WARNING MODAL ==================== -->
+        <div id="adblock-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-5">
+            <div class="bg-white rounded-[26px] p-6 max-w-xs w-full text-center shadow-2xl space-y-3.5 border border-red-100">
+                <div class="w-16 h-16 rounded-full bg-red-50 text-red-500 flex items-center justify-center mx-auto">
+                    <i data-lucide="shield-off" class="w-8 h-8 stroke-[2.3]"></i>
+                </div>
+                <h3 class="font-extrabold text-[19px] text-slate-900">অ্যাড ব্লকার শনাক্ত হয়েছে!</h3>
+                <p class="text-slate-600 text-[13.5px] font-semibold leading-relaxed">
+                    আপনি অ্যাড ব্লকার (Ad Blocker) ব্যবহার করছেন। অনুগ্রহ করে অ্যাড ব্লকার অফ করুন, না হলে আপনি অ্যাড দেখতে পারবেন না!
+                </p>
+                <button onclick="closeModal('adblock-modal')" class="w-full py-3 rounded-full bg-red-500 text-white font-extrabold text-[14.5px] active:scale-95 transition">
+                    ঠিক আছে, বন্ধ করছি
+                </button>
+            </div>
+        </div>
+
+        <!-- Custom Toast Notification -->
+        <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white px-4 py-2.5 rounded-full text-[13px] font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-[#4fa819]"></span>
+            <span id="toast-msg">সফল হয়েছে!</span>
+        </div>
+
+    </div>
+
+    <!-- Firebase SDK v10 (Compat for seamless single-file Realtime Database) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+    <script>
+        lucide.createIcons();
+
+        // ==================== FIREBASE CONFIGURATION ====================
+        const firebaseConfig = {
+            apiKey: "AIzaSyAVVoav-P4_SOc0DPG74ezDrDfdT7NyWbE",
+            authDomain: "tia-earn-5599a.firebaseapp.com",
+            databaseURL: "https://tia-earn-5599a-default-rtdb.firebaseio.com",
+            projectId: "tia-earn-5599a",
+            storageBucket: "tia-earn-5599a.firebasestorage.app",
+            messagingSenderId: "622695515070",
+            appId: "1:622695515070:web:a3e2c8d163f532b5132fef",
+            measurementId: "G-P58XKYBL6N"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const rtdb = firebase.database();
+
+        // ==================== USER IDENTITY & TELEGRAM INIT ====================
+        let currentUser = {
+            uid: '6080955585',
+            name: 'Admin Akash',
+            username: '@Mytechadmin4',
+            photoUrl: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Mytechadmin4&backgroundColor=dcfce7',
+            balance: 0.00,
+            totalEarned: 0.00,
+            refers: 0,
+            withdrawn: 0.00,
+            tasksDone: 0,
+            adsWatched: { monetag: 0, gigapub: 0, adsgram: 0, adsterra: 0 },
+            claimedTargets: {},
+            status: 'ACTIVE'
+        };
+
+        if (window.Telegram && window.Telegram.WebApp) {
+            const tg = window.Telegram.WebApp;
+            tg.ready();
+            tg.expand();
+            if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+                const user = tg.initDataUnsafe.user;
+                currentUser.uid = String(user.id);
+                currentUser.name = [user.first_name, user.last_name].filter(Boolean).join(' ') || 'User';
+                currentUser.username = user.username ? `@${user.username}` : `@user_${user.id}`;
+                if (user.photo_url) {
+                    currentUser.photoUrl = user.photo_url;
+                }
+            }
+        }
+
+        document.getElementById('header-username').textContent = currentUser.username;
+        document.getElementById('profile-username').textContent = currentUser.username;
+        document.getElementById('profile-name').textContent = currentUser.name;
+        document.getElementById('profile-id').textContent = currentUser.uid;
+        document.getElementById('header-avatar').src = currentUser.photoUrl;
+        document.getElementById('profile-avatar').src = currentUser.photoUrl;
+
+        // ==================== GLOBAL APP STATE FROM FIREBASE ====================
+        let appSettings = {
+            appTitle: 'Tia Earn 🦜',
+            brandColor: '#4fa819',
+            bgColor: '#f7f9fc',
+            botUsername: 'Tai_pakhi_bot',
+            perReferBonus: 20,
+            usdRate: 120,
+            withdrawChargePercent: 10,
+            minReferWithdraw: 999,
+            withdrawAmounts: [50, 100, 200, 500, 1000]
+        };
+
+        let adsConfig = {
+            monetag: { id: '11904237', rate: 0.02, limit: 30, bgColor: '#eff6ff', bgColor2: '#dbeafe', logo: '' },
+            gigapub: { id: '8496', rate: 0.01, limit: 30, bgColor: '#fff7ed', bgColor2: '#ffedd5', logo: '' },
+            adsgram: { id: '52019', rate: 0.05, limit: 30, bgColor: '#f5f3ff', bgColor2: '#ede9fe', logo: '' },
+            adsterra: { id: '2489102', rate: 0.05, limit: 30, bgColor: '#fff1f2', bgColor2: '#ffe4e6', logo: '' }
+        };
+
+        let referTargets = [
+            { id: 1, bnNum: '১', refers: 2, bonus: 30, subtitle: 'টার্গেট সম্পন্ন করুন', bg: '#eff6ff', text: '#2563eb' },
+            { id: 2, bnNum: '২', refers: 6, bonus: 50, subtitle: 'টার্গেট সম্পন্ন করুন', bg: '#fefce8', text: '#d97706' },
+            { id: 3, bnNum: '৩', refers: 15, bonus: 100, subtitle: 'টার্গেট সম্পন্ন করুন', bg: '#ecfdf5', text: '#16a34a' },
+            { id: 4, bnNum: '৪', refers: 600, bonus: 2500, subtitle: 'মেগা রিওয়ার্ড বোনাস', bg: '#fdf2f8', text: '#db2777' }
+        ];
+
+        let tasksList = [];
+        let userWithdrawHistory = [];
+        let selectedMethod = 'bKash';
+        let selectedAmount = 50;
+        let selectedFileBase64 = null;
+        let activeTaskObj = null;
+
+        // ==================== RENDER DYNAMIC WITHDRAW AMOUNTS ====================
+        function renderWithdrawAmounts() {
+            const box = document.getElementById('amount-options');
+            const amounts = (Array.isArray(appSettings.withdrawAmounts) && appSettings.withdrawAmounts.length > 0)
+                ? appSettings.withdrawAmounts
+                : [50, 100, 200, 500, 1000];
+
+            const minAmt = Math.min(...amounts);
+            document.getElementById('wallet-min-withdraw').textContent = minAmt;
+
+            if (!amounts.includes(selectedAmount)) {
+                selectedAmount = amounts[0];
+            }
+
+            box.innerHTML = amounts.map(amt => {
+                const isSelected = Number(amt) === Number(selectedAmount);
+                return `
+                    <button type="button" onclick="selectAmount(${amt}, this)" class="amt-btn py-3 rounded-2xl font-bold text-[14.5px] font-num ${isSelected ? 'bg-[#ecfdf5] text-[#16a34a] border-2 border-[#4fa819]' : 'bg-[#f0fdf4] text-[#16a34a] border border-[#bbf7d0]'} transition">
+                        ৳${amt}
+                    </button>
+                `;
+            }).join('');
+
+            recalcWithdrawCharge();
+        }
+
+        // ==================== INITIALIZE & SYNC WITH FIREBASE ====================
+        async function initFirebaseSync() {
+            const userRef = rtdb.ref(`users/${currentUser.uid}`);
+
+            // 1. Register user in Firebase if not exists, or handle referral start_param
+            const snap = await userRef.once('value');
+            if (!snap.exists()) {
+                await userRef.set({
+                    uid: currentUser.uid,
+                    name: currentUser.name,
+                    username: currentUser.username,
+                    photoUrl: currentUser.photoUrl,
+                    balance: 0,
+                    totalEarned: 0,
+                    refers: 0,
+                    referredBy: null,
+                    withdrawn: 0,
+                    tasksDone: 0,
+                    adsWatched: { monetag: 0, gigapub: 0, adsgram: 0, adsterra: 0 },
+                    claimedTargets: {},
+                    status: 'ACTIVE',
+                    joinedAt: Date.now()
+                });
+
+                // Check Telegram Referral Parameter (?start=ref_UID, ?start=UID, ?ref=UID, or tgWebAppStartParam)
+                const urlParams = new URLSearchParams(window.location.search);
+                const rawStartParam =
+                    window.Telegram?.WebApp?.initDataUnsafe?.start_param ||
+                    urlParams.get('tgWebAppStartParam') ||
+                    urlParams.get('start') ||
+                    urlParams.get('ref') ||
+                    '';
+                const startParam = String(rawStartParam).replace(/^ref_/i, '').trim();
+
+                if (startParam && startParam !== currentUser.uid) {
+                    const refUserRef = rtdb.ref(`users/${startParam}`);
+                    const refSnap = await refUserRef.once('value');
+                    if (refSnap.exists()) {
+                        await userRef.update({ referredBy: startParam });
+                        const sSnap = await rtdb.ref('settings/perReferBonus').once('value');
+                        const bonus = Number(sSnap.val() ?? 20);
+                        await refUserRef.transaction(u => {
+                            if (u) {
+                                u.refers = Number(u.refers || 0) + 1;
+                                u.balance = Number(((Number(u.balance) || 0) + bonus).toFixed(2));
+                                u.totalEarned = Number(((Number(u.totalEarned) || 0) + bonus).toFixed(2));
+                            }
+                            return u;
+                        });
+                    }
+                }
+            } else {
+                await userRef.update({
+                    name: currentUser.name,
+                    username: currentUser.username,
+                    photoUrl: currentUser.photoUrl
+                });
+            }
+
+            // 2. Listen to Current User Data Real-Time
+            userRef.on('value', (snapshot) => {
+                const data = snapshot.val();
+                if (!data) return;
+                currentUser = {
+                    ...currentUser,
+                    ...data,
+                    adsWatched: {
+                        monetag: data.adsWatched?.monetag || 0,
+                        gigapub: data.adsWatched?.gigapub || 0,
+                        adsgram: data.adsWatched?.adsgram || 0,
+                        adsterra: data.adsWatched?.adsterra || 0
+                    },
+                    claimedTargets: data.claimedTargets || {}
+                };
+
+                if (currentUser.status === 'BANNED') {
+                    document.getElementById('banned-overlay').classList.remove('hidden');
+                } else {
+                    document.getElementById('banned-overlay').classList.add('hidden');
+                }
+                updateUI();
+            });
+
+            // 3. Listen to Global Settings (Colors, USD Rate, Refer Rules, Withdraw Amounts)
+            rtdb.ref('settings').on('value', (snapshot) => {
+                const val = snapshot.val();
+                if (val) {
+                    appSettings = { ...appSettings, ...val };
+                    document.documentElement.style.setProperty('--brand-color', appSettings.brandColor || '#4fa819');
+                    document.documentElement.style.setProperty('--canvas-bg', appSettings.bgColor || '#f7f9fc');
+                    document.getElementById('doc-title').textContent = `${appSettings.appTitle} - Telegram Mini App`;
+                    document.getElementById('home-per-refer').textContent = appSettings.perReferBonus;
+                    document.getElementById('wallet-per-refer').textContent = Number(appSettings.perReferBonus).toFixed(2);
+                    document.getElementById('wallet-charge-percent').textContent = appSettings.withdrawChargePercent;
+                    document.querySelectorAll('.min-refer-req').forEach(el => el.textContent = appSettings.minReferWithdraw);
+                    renderWithdrawAmounts();
+                    updateReferLinkDisplay();
+                    updateUI();
+                }
+            });
+
+            // 4. Listen to Ads Config Real-Time (Rates, Limits, Gradient Background Colors, Logos)
+            rtdb.ref('adsConfig').on('value', (snapshot) => {
+                const val = snapshot.val();
+                if (val) {
+                    adsConfig = {
+                        monetag: { ...adsConfig.monetag, ...(val.monetag || {}) },
+                        gigapub: { ...adsConfig.gigapub, ...(val.gigapub || {}) },
+                        adsgram: { ...adsConfig.adsgram, ...(val.adsgram || {}) },
+                        adsterra: { ...adsConfig.adsterra, ...(val.adsterra || {}) }
+                    };
+                    updateAdLabels();
+                }
+            });
+
+            // 5. Listen to Refer Targets Real-Time
+            rtdb.ref('referTargets').on('value', (snapshot) => {
+                const val = snapshot.val();
+                if (val) {
+                    referTargets = Array.isArray(val) ? val : Object.values(val);
+                    renderReferTargets();
+                } else {
+                    rtdb.ref('referTargets').set(referTargets);
+                }
+            });
+
+            // 6. Listen to Active Tasks Real-Time
+            rtdb.ref('tasks').on('value', (snapshot) => {
+                const val = snapshot.val();
+                if (val) {
+                    tasksList = Object.entries(val).map(([key, item]) => ({ firebaseKey: key, ...item })).filter(t => t.active !== false);
+                } else {
+                    const defaultTasks = {
+                        task_101: { id: 101, title: 'Telegram জয়েন্ট করুন', reward: 500.00, url: 'https://t.me/Aether_Forge_Official', desc: 'Telegram চ্যানেলে জয়েন করে স্ক্রিনশট জমা দিন', active: true },
+                        task_102: { id: 102, title: 'অফিসিয়াল গ্রুপে জয়েন করুন', reward: 200.00, url: 'https://t.me/Aether_Forge_Official', desc: 'গ্রুপে জয়েন করে স্ক্রিনশট দিন', active: true }
+                    };
+                    rtdb.ref('tasks').set(defaultTasks);
+                }
+                renderMicroTasks();
+            });
+
+            // 7. Listen to User's Withdraw History Real-Time
+            rtdb.ref('withdrawRequests').orderByChild('uid').equalTo(currentUser.uid).on('value', (snapshot) => {
+                const val = snapshot.val();
+                if (val) {
+                    userWithdrawHistory = Object.values(val).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                } else {
+                    userWithdrawHistory = [];
+                }
+                renderWithdrawHistory();
+            });
+
+            // 8. Listen to Referred Users List Real-Time
+            rtdb.ref('users').orderByChild('referredBy').equalTo(currentUser.uid).on('value', (snapshot) => {
+                const val = snapshot.val();
+                const refUsers = val ? Object.values(val).sort((a, b) => (b.joinedAt || 0) - (a.joinedAt || 0)) : [];
+                renderReferHistoryList(refUsers);
+            });
+
+            renderWithdrawAmounts();
+            updateAdLabels();
+            updateReferLinkDisplay();
+        }
+
+        function getFullReferUrl() {
+            const bot = appSettings.botUsername || 'Tai_pakhi_bot';
+            return `https://t.me/${bot}?start=ref_${currentUser.uid}`;
+        }
+
+        function updateReferLinkDisplay() {
+            const el = document.getElementById('refer-link-display');
+            if (el) el.textContent = getFullReferUrl();
+        }
+
+        function renderReferHistoryList(refUsers) {
+            const box = document.getElementById('refer-history-list');
+            if (!box) return;
+            if (!refUsers || refUsers.length === 0) {
+                box.className = 'py-8 text-center';
+                box.innerHTML = `
+                    <div class="text-3xl mb-2">👥</div>
+                    <p class="text-slate-600 font-bold text-[13.5px] leading-relaxed">
+                        এখনও পর্যন্ত কোনো রেফারেল নেই!<br>আপনার লিংক বন্ধুদের সাথে শেয়ার করুন।
+                    </p>
+                `;
+                return;
+            }
+            box.className = 'space-y-2.5 pt-1';
+            box.innerHTML = refUsers.map(u => `
+                <div class="p-3 rounded-2xl bg-[#f8fafc] border border-slate-200/70 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="${u.photoUrl || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + u.uid}" class="w-9 h-9 rounded-full bg-white border border-slate-200 shrink-0 object-cover">
+                        <div class="min-w-0">
+                            <p class="font-extrabold text-[14px] text-slate-900 truncate">${u.name || 'User'}</p>
+                            <p class="text-[12px] text-slate-500 font-semibold truncate">${u.username || '@' + u.uid}</p>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-[#ecfdf5] brand-text font-extrabold text-[12px] font-num shrink-0">
+                        +৳${Number(appSettings.perReferBonus || 20).toFixed(0)}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function updateAdLabels() {
+            const defaults = {
+                monetag: { bg1: '#eff6ff', bg2: '#dbeafe', icon: '<i data-lucide="play" class="w-5 h-5 fill-current"></i>' },
+                gigapub: { bg1: '#fff7ed', bg2: '#ffedd5', icon: '<i data-lucide="rocket" class="w-5 h-5 stroke-[2.2]"></i>' },
+                adsgram: { bg1: '#f5f3ff', bg2: '#ede9fe', icon: '<i data-lucide="send" class="w-5 h-5 stroke-[2.2]"></i>' },
+                adsterra: { bg1: '#fff1f2', bg2: '#ffe4e6', icon: '<i data-lucide="globe" class="w-5 h-5 stroke-[2.2]"></i>' }
+            };
+            ['monetag', 'gigapub', 'adsgram', 'adsterra'].forEach(net => {
+                const d = defaults[net];
+                const cfg = adsConfig[net] || { rate: 0.02, limit: 30, bgColor: d.bg1, bgColor2: d.bg2, logo: '' };
+                document.getElementById(`${net}-rate-label`).textContent = Number(cfg.rate).toFixed(2);
+                document.getElementById(`${net}-limit-label`).textContent = cfg.limit;
+
+                // Apply Gradient Background
+                const card = document.getElementById(`ad-card-${net}`);
+                if (card) {
+                    const c1 = cfg.bgColor || d.bg1;
+                    const c2 = cfg.bgColor2 || d.bg2;
+                    card.style.background = `linear-gradient(135deg, ${c1} 0%, ${c2} 100%)`;
+                }
+
+                // Apply Custom Logo if set from Admin Panel
+                const iconBox = document.getElementById(`ad-icon-${net}`);
+                if (iconBox) {
+                    if (cfg.logo && cfg.logo.trim().length > 5) {
+                        iconBox.innerHTML = `<img src="${cfg.logo.trim()}" alt="${net}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='${d.icon.replace(/'/g, "\\'")}'">`;
+                    } else {
+                        iconBox.innerHTML = d.icon;
+                    }
+                }
+            });
+            if (window.lucide) lucide.createIcons();
+            const totalMax = (Number(adsConfig.monetag?.limit || 30) + Number(adsConfig.gigapub?.limit || 30) + Number(adsConfig.adsgram?.limit || 30) + Number(adsConfig.adsterra?.limit || 30));
+            document.getElementById('total-ad-max').textContent = totalMax;
+        }
+
+        // ==================== RENDER REFER TARGETS & CLAIM ====================
+        function renderReferTargets() {
+            const container = document.getElementById('refer-targets-container');
+            const userRefers = Number(currentUser.refers || 0);
+            const claimed = currentUser.claimedTargets || {};
+
+            container.innerHTML = referTargets.map((t) => {
+                const targetKey = `target_${t.id}`;
+                const isClaimed = !!claimed[targetKey];
+                const isCompleted = userRefers >= Number(t.refers);
+                const pct = Math.min(100, Math.round((userRefers / Number(t.refers)) * 100));
+
+                let actionBtn = `<span class="px-4 py-1.5 rounded-full bg-slate-200 text-slate-500 text-[12.5px] font-bold">চলমান...</span>`;
+                if (isClaimed) {
+                    actionBtn = `<span class="px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-700 text-[12.5px] font-extrabold">✓ ক্লেইম সম্পন্ন</span>`;
+                } else if (isCompleted) {
+                    actionBtn = `<button onclick="claimReferTarget('${targetKey}', ${t.bonus})" class="brand-bg px-4 py-1.5 rounded-full text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition">বোনাস ক্লেইম করুন</button>`;
+                }
+
+                return `
+                <div class="rounded-2xl border border-slate-200/80 bg-[#f8fafc] p-3.5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full font-extrabold flex items-center justify-center text-[15px]" style="background:${t.bg || '#eff6ff'}; color:${t.text || '#2563eb'}">${t.bnNum}</div>
+                            <div>
+                                <h4 class="font-extrabold text-[15.5px] text-slate-900">${t.refers} টি রেফার</h4>
+                                <p class="text-slate-500 text-[12.5px] font-semibold">${t.subtitle}</p>
+                            </div>
+                        </div>
+                        <span class="brand-text font-extrabold text-[17.5px] font-num">+৳ ${t.bonus}</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 rounded-full mt-3 overflow-hidden">
+                        <div class="h-full brand-bg rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                    </div>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="text-[13px] text-slate-600 font-bold">অগ্রগতি: <strong class="text-slate-900 font-num">${Math.min(userRefers, t.refers)}/${t.refers}</strong> সম্পন্ন</span>
+                        ${actionBtn}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        async function claimReferTarget(targetKey, bonus) {
+            if (currentUser.claimedTargets?.[targetKey]) return;
+            const userRef = rtdb.ref(`users/${currentUser.uid}`);
+            await userRef.transaction(u => {
+                if (u) {
+                    if (!u.claimedTargets) u.claimedTargets = {};
+                    if (!u.claimedTargets[targetKey]) {
+                        u.claimedTargets[targetKey] = true;
+                        u.balance = Number(((u.balance || 0) + Number(bonus)).toFixed(2));
+                        u.totalEarned = Number(((u.totalEarned || 0) + Number(bonus)).toFixed(2));
+                    }
+                }
+                return u;
+            });
+            showToast(`অভিনন্দন! +৳${bonus} বোনাস ব্যালেন্সে যোগ হয়েছে! 🎉`);
+        }
+
+        // ==================== RENDER MICRO TASKS ====================
+        function renderMicroTasks() {
+            const container = document.getElementById('micro-tasks-list');
+            if (tasksList.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-slate-500 font-bold">বর্তমানে কোনো কাজ নেই</div>`;
+                return;
+            }
+            container.innerHTML = tasksList.map((task, idx) => `
+                <div class="bg-white rounded-[22px] p-4 border border-slate-100 shadow-xs flex items-center justify-between">
+                    <div class="flex items-center gap-3.5 min-w-0 pr-2">
+                        <div class="w-12 h-12 rounded-full bg-[#f0fdf4] border border-[#bbf7d0] text-slate-800 font-bold text-[19px] flex items-center justify-center font-num shrink-0">
+                            $
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-[15.5px] text-slate-900 truncate">${task.title}</h4>
+                            <p class="brand-text font-extrabold text-[14px] mt-0.5 font-num">+৳ ${Number(task.reward).toFixed(2)}</p>
+                        </div>
+                    </div>
+                    <button onclick="openTaskModal(${idx})" class="brand-bg px-4 py-2 rounded-full text-white font-bold text-[13px] active:scale-95 transition shrink-0">
+                        ভিউ / কাজ
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ==================== UPDATE ALL UI ELEMENTS ====================
+        function updateUI() {
+            const bal = Number(currentUser.balance || 0);
+            const usdRate = Number(appSettings.usdRate || 120);
+            const bdtFormatted = bal.toFixed(2);
+            const usdFormatted = (bal / usdRate).toFixed(4);
+            const totalAds = (currentUser.adsWatched.monetag || 0) + (currentUser.adsWatched.gigapub || 0) + (currentUser.adsWatched.adsgram || 0) + (currentUser.adsWatched.adsterra || 0);
+            const refers = Number(currentUser.refers || 0);
+            const minRef = Number(appSettings.minReferWithdraw || 999);
+
+            document.querySelectorAll('.balance-bdt').forEach(el => el.textContent = bdtFormatted);
+            document.querySelectorAll('.balance-usd').forEach(el => el.textContent = usdFormatted);
+            document.querySelectorAll('.total-refers').forEach(el => el.textContent = refers);
+            document.querySelectorAll('.today-ads').forEach(el => el.textContent = totalAds);
+
+            document.getElementById('total-ad-progress').textContent = totalAds;
+            document.getElementById('monetag-count').textContent = currentUser.adsWatched.monetag || 0;
+            document.getElementById('gigapub-count').textContent = currentUser.adsWatched.gigapub || 0;
+            document.getElementById('adsgram-count').textContent = currentUser.adsWatched.adsgram || 0;
+            document.getElementById('adsterra-count').textContent = currentUser.adsWatched.adsterra || 0;
+            document.getElementById('total-tasks-count').textContent = currentUser.tasksDone || 0;
+            document.getElementById('total-withdrawn').textContent = Number(currentUser.withdrawn || 0).toFixed(2);
+
+            // Wallet refer progress bar
+            const refPct = Math.min(100, Math.round((refers / minRef) * 100));
+            document.getElementById('wallet-refer-bar').style.width = `${refPct}%`;
+            const remaining = Math.max(0, minRef - refers);
+            document.getElementById('wallet-refer-remaining').textContent = remaining > 0 ? `আর ${remaining}টি রেফার প্রয়োজন` : 'উইথড্র শর্ত পূরণ হয়েছে ✓';
+
+            renderReferTargets();
+        }
+
+        function renderWithdrawHistory() {
+            const box = document.getElementById('withdraw-history-box');
+            if (!userWithdrawHistory || userWithdrawHistory.length === 0) {
+                box.className = 'bg-white rounded-[22px] p-8 border border-slate-200/70 shadow-xs text-center text-slate-500 font-bold text-[14px]';
+                box.innerHTML = 'হিস্টোরি নেই';
+                return;
+            }
+            box.className = 'space-y-2.5';
+            box.innerHTML = userWithdrawHistory.map(item => {
+                const badgeClass = item.status === 'PAID' ? 'bg-emerald-100 text-emerald-700' : item.status === 'REJECTED' ? 'bg-red-100 text-red-700' : 'bg-[#fefce8] text-[#d97706]';
+                return `
+                <div class="bg-white rounded-2xl p-3.5 border border-slate-200/70 shadow-xs flex items-center justify-between">
+                    <div>
+                        <p class="font-extrabold text-[14.5px] text-slate-900">${item.method} - <span class="font-num">${item.account}</span></p>
+                        <p class="text-[12px] text-slate-500 font-semibold">${item.date}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-extrabold text-[15px] brand-text font-num">৳ ${Number(item.amount).toFixed(2)}</p>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full ${badgeClass} text-[11px] font-extrabold">${item.status}</span>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // ==================== TAB NAVIGATION ====================
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('brand-text');
+                item.classList.add('text-slate-500');
+            });
+            document.getElementById('nav-tasks-label').classList.remove('brand-text');
+            document.getElementById('nav-tasks-label').classList.add('text-slate-500');
+
+            if (tabName === 'tasks') {
+                document.getElementById('nav-tasks-label').classList.remove('text-slate-500');
+                document.getElementById('nav-tasks-label').classList.add('brand-text');
+            } else if (tabName === 'refer') {
+                document.getElementById('nav-home').classList.remove('text-slate-500');
+                document.getElementById('nav-home').classList.add('brand-text');
+            } else {
+                const activeNav = document.getElementById(`nav-${tabName}`);
+                if (activeNav) {
+                    activeNav.classList.remove('text-slate-500');
+                    activeNav.classList.add('brand-text');
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== AD BLOCKER DETECTION ====================
+        function detectAdBlocker() {
+            return new Promise((resolve) => {
+                const bait = document.createElement('div');
+                bait.innerHTML = '&nbsp;';
+                bait.className = 'adsbox ad-banner pub_300x250 pub_300x250m pub_728x90 text-ad textAd text_ad text_ads';
+                bait.setAttribute('style', 'position:absolute; top:-9999px; left:-9999px; width:10px; height:10px;');
+                document.body.appendChild(bait);
+
+                setTimeout(() => {
+                    const isBlocked =
+                        bait.offsetParent === null ||
+                        bait.offsetHeight === 0 ||
+                        bait.offsetWidth === 0 ||
+                        window.getComputedStyle(bait).display === 'none' ||
+                        window.getComputedStyle(bait).visibility === 'hidden';
+                    bait.remove();
+                    resolve(isBlocked);
+                }, 120);
+            });
+        }
+
+        // ==================== WATCH AD (12s) + FIREBASE UPDATE ====================
+        let adInterval = null;
+        let isWatchingAd = false;
+        async function watchAd(netKey, networkName) {
+            if (isWatchingAd) return;
+
+            // Check Ad Blocker before showing ad
+            const adBlocked = await detectAdBlocker();
+            if (adBlocked) {
+                openModal('adblock-modal');
+                return;
+            }
+
+            const cfg = adsConfig[netKey] || { rate: 0.02, limit: 30 };
+            const watchedCount = currentUser.adsWatched[netKey] || 0;
+
+            if (watchedCount >= Number(cfg.limit)) {
+                showToast('আজকের লিমিট শেষ হয়ে গেছে!');
+                return;
+            }
+
+            isWatchingAd = true;
+            const modal = document.getElementById('ad-timer-modal');
+            const countdownEl = document.getElementById('ad-countdown');
+            const progressBar = document.getElementById('ad-progress-bar');
+            document.getElementById('ad-modal-title').textContent = `${networkName} চলছে...`;
+
+            let timeLeft = 12;
+            countdownEl.textContent = timeLeft;
+            progressBar.style.width = '0%';
+            modal.classList.remove('hidden');
+
+            clearInterval(adInterval);
+            adInterval = setInterval(async () => {
+                timeLeft--;
+                countdownEl.textContent = timeLeft;
+                progressBar.style.width = `${((12 - timeLeft) / 12) * 100}%`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(adInterval);
+                    isWatchingAd = false;
+                    modal.classList.add('hidden');
+
+                    const reward = Number(cfg.rate || 0);
+                    const userRef = rtdb.ref(`users/${currentUser.uid}`);
+                    await userRef.transaction(u => {
+                        if (u) {
+                            if (!u.adsWatched) u.adsWatched = {};
+                            u.adsWatched[netKey] = (u.adsWatched[netKey] || 0) + 1;
+                            u.balance = Number(((u.balance || 0) + reward).toFixed(2));
+                            u.totalEarned = Number(((u.totalEarned || 0) + reward).toFixed(2));
+                        }
+                        return u;
+                    });
+                    showToast(`অ্যাড সম্পন্ন! +৳ ${reward.toFixed(2)} যোগ হয়েছে`);
+                }
+            }, 1000);
+        }
+
+        // ==================== TASK SUBMISSION TO FIREBASE ====================
+        function openTaskModal(idx) {
+            activeTaskObj = tasksList[idx];
+            if (!activeTaskObj) return;
+            selectedFileBase64 = null;
+            document.getElementById('modal-task-title').textContent = activeTaskObj.title;
+            document.getElementById('modal-task-reward').textContent = `+৳ ${Number(activeTaskObj.reward).toFixed(2)}`;
+            document.getElementById('modal-task-desc').textContent = activeTaskObj.desc || activeTaskObj.title;
+            document.getElementById('modal-task-url').href = activeTaskObj.url || 'https://t.me/telegram';
+            document.getElementById('proof-upload').value = '';
+            document.getElementById('upload-label-text').textContent = 'স্ক্রিনশট নির্বাচন করতে এখানে চাপুন';
+            document.getElementById('upload-label-text').classList.remove('brand-text', 'font-bold');
+            openModal('task-modal');
+        }
+
+        function handleFileSelect(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const label = document.getElementById('upload-label-text');
+                label.textContent = `নির্বাচিত: ${file.name}`;
+                label.classList.add('brand-text', 'font-bold');
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const maxW = 550;
+                        const scale = Math.min(1, maxW / img.width);
+                        canvas.width = img.width * scale;
+                        canvas.height = img.height * scale;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        selectedFileBase64 = canvas.toDataURL('image/jpeg', 0.65);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function submitTaskProof() {
+            if (!selectedFileBase64) {
+                showToast('অনুগ্রহ করে কাজের স্ক্রিনশট নির্বাচন করুন!');
+                return;
+            }
+            if (!activeTaskObj) return;
+
+            const btn = document.getElementById('submit-proof-btn');
+            btn.disabled = true;
+            btn.textContent = 'জমা হচ্ছে...';
+
+            try {
+                const proofRef = rtdb.ref('taskProofs').push();
+                await proofRef.set({
+                    id: proofRef.key,
+                    taskId: activeTaskObj.id,
+                    taskTitle: activeTaskObj.title,
+                    reward: Number(activeTaskObj.reward),
+                    userName: currentUser.name,
+                    userHandle: currentUser.username,
+                    uid: currentUser.uid,
+                    time: new Date().toLocaleString('bn-BD'),
+                    timestamp: Date.now(),
+                    screenshot: selectedFileBase64,
+                    status: 'PENDING'
+                });
+
+                closeModal('task-modal');
+                showToast('প্রমাণ জমা হয়েছে! অ্যাডমিন অ্যাপ্রুভ করলে ব্যালেন্স যোগ হবে।');
+            } catch (err) {
+                showToast('সমস্যা হয়েছে! আবার চেষ্টা করুন।');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'প্রমাণ জমা দিন (Submit Proof)';
+            }
+        }
+
+        // ==================== WALLET WITHDRAW TO FIREBASE ====================
+        function selectMethod(method, btn) {
+            selectedMethod = method;
+            document.querySelectorAll('.method-btn').forEach(b => {
+                b.className = 'method-btn py-3 rounded-2xl font-bold text-[14px] bg-[#f0fdf4] text-[#16a34a] border border-[#bbf7d0] transition';
+            });
+            btn.className = 'method-btn py-3 rounded-2xl font-bold text-[14px] brand-bg text-white border brand-border transition';
+        }
+
+        function selectAmount(amount, btn) {
+            selectedAmount = amount;
+            document.querySelectorAll('.amt-btn').forEach(b => {
+                b.className = 'amt-btn py-3 rounded-2xl font-bold text-[14.5px] font-num bg-[#f0fdf4] text-[#16a34a] border border-[#bbf7d0] transition';
+            });
+            btn.className = 'amt-btn py-3 rounded-2xl font-bold text-[14.5px] font-num bg-[#ecfdf5] text-[#16a34a] border-2 border-[#4fa819] transition';
+            recalcWithdrawCharge();
+        }
+
+        function recalcWithdrawCharge() {
+            const pct = Number(appSettings.withdrawChargePercent || 10) / 100;
+            const charge = selectedAmount * pct;
+            const receive = selectedAmount - charge;
+            document.getElementById('withdraw-charge').textContent = charge.toFixed(2);
+            document.getElementById('withdraw-receive').textContent = receive.toFixed(2);
+        }
+
+        async function submitWithdraw() {
+            const accNumber = document.getElementById('account-number').value.trim();
+            const minRef = Number(appSettings.minReferWithdraw || 999);
+
+            if (Number(currentUser.refers || 0) < minRef) {
+                showToast(`উইথড্র করতে কমপক্ষে ${minRef}টি রেফার প্রয়োজন!`);
+                return;
+            }
+            if (Number(currentUser.balance || 0) < selectedAmount) {
+                showToast('আপনার অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই!');
+                return;
+            }
+            if (!accNumber || accNumber.length < 6) {
+                showToast('সঠিক অ্যাকাউন্ট নাম্বার দিন!');
+                return;
+            }
+
+            const userRef = rtdb.ref(`users/${currentUser.uid}`);
+            await userRef.transaction(u => {
+                if (u && (u.balance || 0) >= selectedAmount) {
+                    u.balance = Number(((u.balance || 0) - selectedAmount).toFixed(2));
+                }
+                return u;
+            });
+
+            const reqRef = rtdb.ref('withdrawRequests').push();
+            await reqRef.set({
+                id: reqRef.key,
+                uid: currentUser.uid,
+                userName: currentUser.name,
+                username: currentUser.username,
+                method: selectedMethod,
+                account: accNumber,
+                amount: selectedAmount,
+                date: new Date().toLocaleDateString('bn-BD'),
+                timestamp: Date.now(),
+                status: 'PENDING'
+            });
+
+            document.getElementById('account-number').value = '';
+            showToast('উইথড্র রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে!');
+        }
+
+        // ==================== COPY LINKS & HELPERS ====================
+        function copyDevLink() {
+            copyTextToClipboard('https://t.me/siyam_vai47', 'ডেভেলপার লিংক কপি হয়েছে!');
+        }
+
+        function copyReferLink() {
+            copyTextToClipboard(getFullReferUrl(), 'রেফারেল লিংক কপি হয়েছে!');
+        }
+
+        function shareReferLink() {
+            const url = getFullReferUrl();
+            const text = encodeURIComponent(`🦜 ${appSettings.appTitle || 'Tia Earn'} এ জয়েন করে প্রতিদিন সহজেই টাকা ইনকাম করুন!`);
+            const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${text}`;
+            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+                window.Telegram.WebApp.openTelegramLink(shareUrl);
+            } else {
+                window.open(shareUrl, '_blank');
+            }
+        }
+
+        function copyTextToClipboard(text, successMsg) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(successMsg);
+        }
+
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2600);
+        }
+
+        // Start Firebase Sync
+        initFirebaseSync();
+    </script>
+</body>
+</html>
