@@ -8,6 +8,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- Adsgram SDK -->
+    <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
     <!-- Google Fonts: Noto Sans Bengali & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1360,26 +1362,75 @@
         // ==================== AD BLOCKER DETECTION ====================
         function detectAdBlocker() {
             return new Promise((resolve) => {
+                // 1. DOM Bait Check
                 const bait = document.createElement('div');
                 bait.innerHTML = '&nbsp;';
                 bait.className = 'adsbox ad-banner pub_300x250 pub_300x250m pub_728x90 text-ad textAd text_ad text_ads';
                 bait.setAttribute('style', 'position:absolute; top:-9999px; left:-9999px; width:10px; height:10px;');
                 document.body.appendChild(bait);
 
-                setTimeout(() => {
-                    const isBlocked =
+                setTimeout(async () => {
+                    const domBlocked =
                         bait.offsetParent === null ||
                         bait.offsetHeight === 0 ||
                         bait.offsetWidth === 0 ||
                         window.getComputedStyle(bait).display === 'none' ||
                         window.getComputedStyle(bait).visibility === 'hidden';
                     bait.remove();
-                    resolve(isBlocked);
-                }, 120);
+
+                    if (domBlocked) {
+                        resolve(true);
+                        return;
+                    }
+
+                    // 2. Network/Script Bait Check (AdBlockers block adsbygoogle/ad scripts)
+                    try {
+                        await fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', {
+                            method: 'HEAD',
+                            mode: 'no-cors',
+                            cache: 'no-store'
+                        });
+                        resolve(false);
+                    } catch (err) {
+                        resolve(true);
+                    }
+                }, 150);
             });
         }
 
-        // ==================== WATCH AD (12s) + FIREBASE UPDATE ====================
+        // Dynamic Script Loader for Monetag & Gigapub
+        function loadAdScript(src, id) {
+            return new Promise((resolve, reject) => {
+                if (document.getElementById(id)) {
+                    resolve();
+                    return;
+                }
+                const s = document.createElement('script');
+                s.id = id;
+                s.src = src;
+                s.async = true;
+                s.onload = () => resolve();
+                s.onerror = () => reject(new Error('Script blocked or failed'));
+                document.head.appendChild(s);
+            });
+        }
+
+        // ==================== REWARD HELPER ====================
+        async function grantAdReward(netKey, reward) {
+            const userRef = rtdb.ref(`users/${currentUser.uid}`);
+            await userRef.transaction(u => {
+                if (u) {
+                    if (!u.adsWatched) u.adsWatched = {};
+                    u.adsWatched[netKey] = (u.adsWatched[netKey] || 0) + 1;
+                    u.balance = Number(((u.balance || 0) + reward).toFixed(2));
+                    u.totalEarned = Number(((u.totalEarned || 0) + reward).toFixed(2));
+                }
+                return u;
+            });
+            showToast(`অ্যাড সম্পন্ন! +৳ ${reward.toFixed(2)} যোগ হয়েছে`);
+        }
+
+        // ==================== WATCH AD (REAL SDK + TIMER FALLBACK) ====================
         let adInterval = null;
         let isWatchingAd = false;
         async function watchAd(netKey, networkName) {
@@ -1392,8 +1443,10 @@
                 return;
             }
 
-            const cfg = adsConfig[netKey] || { rate: 0.02, limit: 30 };
+            const cfg = adsConfig[netKey] || { id: '', rate: 0.02, limit: 30 };
             const watchedCount = currentUser.adsWatched[netKey] || 0;
+            const reward = Number(cfg.rate || 0);
+            const adId = String(cfg.id || '').trim();
 
             if (watchedCount >= Number(cfg.limit)) {
                 showToast('আজকের লিমিট শেষ হয়ে গেছে!');
@@ -1401,6 +1454,58 @@
             }
 
             isWatchingAd = true;
+
+            try {
+                // 1. ADSGRAM REAL AD
+                if (netKey === 'adsgram' && adId) {
+                    if (window.Adsgram) {
+                        const AdController = window.Adsgram.init({ blockId: adId });
+                        await AdController.show();
+                        await grantAdReward(netKey, reward);
+                        isWatchingAd = false;
+                        return;
+                    }
+                }
+
+                // 2. MONETAG REAL AD
+                if (netKey === 'monetag' && adId) {
+                    await loadAdScript(`https://niphaumeenses.net/vignette.min.js`, `monetag-sdk-${adId}`).catch(() => {});
+                    const showFn = window[`show_${adId}`];
+                    if (typeof showFn === 'function') {
+                        await showFn();
+                        await grantAdReward(netKey, reward);
+                        isWatchingAd = false;
+                        return;
+                    }
+                }
+
+                // 3. GIGAPUB REAL AD
+                if (netKey === 'gigapub' && adId) {
+                    await loadAdScript(`https://ad.gigapub.tech/script?id=${adId}`, `gigapub-sdk-${adId}`).catch(() => {});
+                    if (typeof window.showGiga === 'function') {
+                        await window.showGiga();
+                        await grantAdReward(netKey, reward);
+                        isWatchingAd = false;
+                        return;
+                    }
+                }
+
+                // 4. ADSTERRA DIRECT LINK
+                if (netKey === 'adsterra' && adId.startsWith('http')) {
+                    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
+                        window.Telegram.WebApp.openLink(adId);
+                    } else {
+                        window.open(adId, '_blank');
+                    }
+                }
+            } catch (err) {
+                console.warn('Real ad error or skipped:', err);
+                showToast('অ্যাড লোড হয়নি বা অ্যাড ব্লকার চালু আছে!');
+                isWatchingAd = false;
+                return;
+            }
+
+            // Fallback / Direct Link 12s Timer Modal
             const modal = document.getElementById('ad-timer-modal');
             const countdownEl = document.getElementById('ad-countdown');
             const progressBar = document.getElementById('ad-progress-bar');
@@ -1421,19 +1526,7 @@
                     clearInterval(adInterval);
                     isWatchingAd = false;
                     modal.classList.add('hidden');
-
-                    const reward = Number(cfg.rate || 0);
-                    const userRef = rtdb.ref(`users/${currentUser.uid}`);
-                    await userRef.transaction(u => {
-                        if (u) {
-                            if (!u.adsWatched) u.adsWatched = {};
-                            u.adsWatched[netKey] = (u.adsWatched[netKey] || 0) + 1;
-                            u.balance = Number(((u.balance || 0) + reward).toFixed(2));
-                            u.totalEarned = Number(((u.totalEarned || 0) + reward).toFixed(2));
-                        }
-                        return u;
-                    });
-                    showToast(`অ্যাড সম্পন্ন! +৳ ${reward.toFixed(2)} যোগ হয়েছে`);
+                    await grantAdReward(netKey, reward);
                 }
             }, 1000);
         }
