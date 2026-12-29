@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title id="doc-title">Tia Earn 🦜 </title>
+    <title id="doc-title">GR Task BD</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Telegram WebApp SDK -->
@@ -175,7 +175,7 @@
 
             <!-- Main Green Balance Card -->
             <div class="hero-gradient rounded-[24px] p-5 text-white relative overflow-hidden shadow-lg shadow-green-900/15">
-                <div class="flex justify-between items-start">
+                <div class="flex justify-between items-center">
                     <div>
                         <p class="text-white/95 text-[15.5px] font-bold">আপনার মোট আয়</p>
                         <h1 class="text-[38px] font-extrabold tracking-tight leading-tight mt-0.5 font-num">
@@ -185,10 +185,9 @@
                             USD ($<span class="balance-usd">0.0000</span>)
                         </div>
                     </div>
-
-                    <!-- Parrot SVG Illustration -->
-                    <div class="w-16 h-16 flex items-center justify-center transform -rotate-6">
-                        <svg viewBox="0 0 100 100" class="w-16 h-16 drop-shadow-md">
+                    <!-- টিয়া পাখির লোগো -->
+                    <div class="w-24 h-24 shrink-0 flex items-center justify-center drop-shadow-lg">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
                             <path d="M58 68 L85 88 L72 62 Z" fill="#15803d"/>
                             <path d="M55 70 L78 92 L65 65 Z" fill="#22c55e"/>
                             <ellipse cx="48" cy="48" rx="18" ry="25" transform="rotate(-18 48 48)" fill="#84cc16"/>
@@ -196,7 +195,6 @@
                             <circle cx="42" cy="24" r="13" fill="#84cc16"/>
                             <path d="M31 20 C33 11, 46 10, 50 17 C43 18, 36 19, 31 20 Z" fill="#ef4444"/>
                             <path d="M30 23 C22 23, 21 31, 28 32 C29 28, 30 25, 30 23 Z" fill="#f97316"/>
-                            <path d="M29 30 C25 31, 26 34, 30 33 Z" fill="#ea580c"/>
                             <circle cx="37" cy="22" r="3" fill="#ffffff"/>
                             <circle cx="36.5" cy="22" r="1.5" fill="#0f172a"/>
                             <path d="M44 72 L40 80 M37 80 L44 80" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
@@ -552,7 +550,7 @@
 
                 <!-- Referral URL Display Box -->
                 <div class="px-4 py-3.5 rounded-2xl bg-[#f8fafc] border border-slate-200/90 text-slate-900 font-bold text-[13.5px] font-num truncate select-all">
-                    <span id="refer-link-display">https://t.me/Tai_pakhi_bot?start=ref_6080955585</span>
+                    <span id="refer-link-display">https://t.me/Tai_pakhi_bot?startapp=ref_6080955585</span>
                 </div>
 
                 <!-- Copy Link & Share Buttons -->
@@ -823,10 +821,29 @@
             </div>
         </div>
 
-        <!-- Custom Toast Notification -->
-        <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white px-4 py-2.5 rounded-full text-[13px] font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 whitespace-nowrap">
-            <span class="w-2 h-2 rounded-full bg-[#4fa819]"></span>
-            <span id="toast-msg">সফল হয়েছে!</span>
+        <!-- ==================== BONUS SUCCESS POPUP MODAL ==================== -->
+        <div id="bonus-success-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-5">
+            <div class="bg-white rounded-[28px] p-6 max-w-xs w-full text-center shadow-2xl space-y-3.5 border-2 border-[#bbf7d0]">
+                <div class="w-16 h-16 rounded-full bg-[#ecfdf5] text-[#16a34a] flex items-center justify-center mx-auto text-3xl shadow-inner">
+                    🎉
+                </div>
+                <h3 class="font-extrabold text-[22px] text-slate-900">অভিনন্দন!</h3>
+                <p id="bonus-success-msg" class="text-slate-600 text-[14.5px] font-bold leading-relaxed">
+                    আপনি সফলভাবে বোনাস পেয়েছেন!
+                </p>
+                <div class="py-2.5 px-4 rounded-2xl bg-[#f0fdf4] border border-[#bbf7d0]">
+                    <span id="bonus-success-amount" class="brand-text font-extrabold text-[26px] font-num">+৳ 0.00</span>
+                </div>
+                <button onclick="closeModal('bonus-success-modal')" class="brand-bg w-full py-3.5 rounded-full text-white font-extrabold text-[15.5px] shadow-md active:scale-95 transition">
+                    ঠিক আছে 👍
+                </button>
+            </div>
+        </div>
+
+        <!-- Custom Toast Notification (Bigger & Clearer Notice) -->
+        <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white px-5 py-3.5 rounded-2xl text-[15px] font-bold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center gap-2.5 max-w-[90vw] w-max text-center border border-white/15">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#4fa819] shrink-0"></span>
+            <span id="toast-msg" class="leading-snug">সফল হয়েছে!</span>
         </div>
 
     </div>
@@ -866,6 +883,7 @@
             tasksDone: 0,
             adsWatched: { monetag: 0, gigapub: 0, adsgram: 0, adsterra: 0 },
             claimedTargets: {},
+            completedTasks: {},
             status: 'ACTIVE'
         };
 
@@ -897,6 +915,7 @@
             brandColor: '#4fa819',
             bgColor: '#f7f9fc',
             botUsername: 'Tai_pakhi_bot',
+            appShortName: '',
             perReferBonus: 20,
             usdRate: 120,
             withdrawChargePercent: 10,
@@ -905,10 +924,10 @@
         };
 
         let adsConfig = {
-            monetag: { id: '11904237', rate: 0.02, limit: 30, bgColor: '#eff6ff', bgColor2: '#dbeafe', logo: '' },
-            gigapub: { id: '8496', rate: 0.01, limit: 30, bgColor: '#fff7ed', bgColor2: '#ffedd5', logo: '' },
-            adsgram: { id: '52019', rate: 0.05, limit: 30, bgColor: '#f5f3ff', bgColor2: '#ede9fe', logo: '' },
-            adsterra: { id: '2489102', rate: 0.05, limit: 30, bgColor: '#fff1f2', bgColor2: '#ffe4e6', logo: '' }
+            monetag: { id: '11904237', rate: 0.02, limit: 30, active: true, bgColor: '#eff6ff', bgColor2: '#dbeafe', logo: '' },
+            gigapub: { id: '8496', rate: 0.01, limit: 30, active: true, bgColor: '#fff7ed', bgColor2: '#ffedd5', logo: '' },
+            adsgram: { id: '52019', rate: 0.05, limit: 30, active: true, bgColor: '#f5f3ff', bgColor2: '#ede9fe', logo: '' },
+            adsterra: { id: '2489102', rate: 0.05, limit: 30, active: true, bgColor: '#fff1f2', bgColor2: '#ffe4e6', logo: '' }
         };
 
         let referTargets = [
@@ -971,15 +990,18 @@
                     tasksDone: 0,
                     adsWatched: { monetag: 0, gigapub: 0, adsgram: 0, adsterra: 0 },
                     claimedTargets: {},
+                    completedTasks: {},
                     status: 'ACTIVE',
                     joinedAt: Date.now()
                 });
 
-                // Check Telegram Referral Parameter (?start=ref_UID, ?start=UID, ?ref=UID, or tgWebAppStartParam)
                 const urlParams = new URLSearchParams(window.location.search);
+                const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
                 const rawStartParam =
                     window.Telegram?.WebApp?.initDataUnsafe?.start_param ||
                     urlParams.get('tgWebAppStartParam') ||
+                    hashParams.get('tgWebAppStartParam') ||
+                    urlParams.get('startapp') ||
                     urlParams.get('start') ||
                     urlParams.get('ref') ||
                     '';
@@ -1023,7 +1045,8 @@
                         adsgram: data.adsWatched?.adsgram || 0,
                         adsterra: data.adsWatched?.adsterra || 0
                     },
-                    claimedTargets: data.claimedTargets || {}
+                    claimedTargets: data.claimedTargets || {},
+                    completedTasks: data.completedTasks || {}
                 };
 
                 if (currentUser.status === 'BANNED') {
@@ -1032,9 +1055,10 @@
                     document.getElementById('banned-overlay').classList.add('hidden');
                 }
                 updateUI();
+                renderMicroTasks();
             });
 
-            // 3. Listen to Global Settings (Colors, USD Rate, Refer Rules, Withdraw Amounts)
+            // 3. Listen to Global Settings
             rtdb.ref('settings').on('value', (snapshot) => {
                 const val = snapshot.val();
                 if (val) {
@@ -1052,7 +1076,7 @@
                 }
             });
 
-            // 4. Listen to Ads Config Real-Time (Rates, Limits, Gradient Background Colors, Logos)
+            // 4. Listen to Ads Config Real-Time
             rtdb.ref('adsConfig').on('value', (snapshot) => {
                 const val = snapshot.val();
                 if (val) {
@@ -1063,6 +1087,7 @@
                         adsterra: { ...adsConfig.adsterra, ...(val.adsterra || {}) }
                     };
                     updateAdLabels();
+                    preloadAdScripts();
                 }
             });
 
@@ -1116,8 +1141,12 @@
         }
 
         function getFullReferUrl() {
-            const bot = appSettings.botUsername || 'Tai_pakhi_bot';
-            return `https://t.me/${bot}?start=ref_${currentUser.uid}`;
+            const bot = (appSettings.botUsername || 'Tai_pakhi_bot').replace(/^@/, '').trim();
+            const shortName = (appSettings.appShortName || '').trim();
+            if (shortName) {
+                return `https://t.me/${bot}/${shortName}?startapp=ref_${currentUser.uid}`;
+            }
+            return `https://t.me/${bot}?startapp=ref_${currentUser.uid}`;
         }
 
         function updateReferLinkDisplay() {
@@ -1168,7 +1197,6 @@
                 document.getElementById(`${net}-rate-label`).textContent = Number(cfg.rate).toFixed(2);
                 document.getElementById(`${net}-limit-label`).textContent = cfg.limit;
 
-                // Apply Gradient Background
                 const card = document.getElementById(`ad-card-${net}`);
                 if (card) {
                     const c1 = cfg.bgColor || d.bg1;
@@ -1176,7 +1204,6 @@
                     card.style.background = `linear-gradient(135deg, ${c1} 0%, ${c2} 100%)`;
                 }
 
-                // Apply Custom Logo if set from Admin Panel
                 const iconBox = document.getElementById(`ad-icon-${net}`);
                 if (iconBox) {
                     if (cfg.logo && cfg.logo.trim().length > 5) {
@@ -1250,29 +1277,35 @@
             showToast(`অভিনন্দন! +৳${bonus} বোনাস ব্যালেন্সে যোগ হয়েছে! 🎉`);
         }
 
-        // ==================== RENDER MICRO TASKS ====================
+        // ==================== RENDER MICRO TASKS (ONE-TIME COMPLETION) ====================
         function renderMicroTasks() {
             const container = document.getElementById('micro-tasks-list');
             if (tasksList.length === 0) {
                 container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-slate-500 font-bold">বর্তমানে কোনো কাজ নেই</div>`;
                 return;
             }
-            container.innerHTML = tasksList.map((task, idx) => `
-                <div class="bg-white rounded-[22px] p-4 border border-slate-100 shadow-xs flex items-center justify-between">
+            const completedMap = currentUser.completedTasks || {};
+
+            container.innerHTML = tasksList.map((task, idx) => {
+                const isDone = Boolean(completedMap[String(task.id)]);
+                return `
+                <div class="bg-white rounded-[22px] p-4 border border-slate-100 shadow-xs flex items-center justify-between ${isDone ? 'opacity-80' : ''}">
                     <div class="flex items-center gap-3.5 min-w-0 pr-2">
-                        <div class="w-12 h-12 rounded-full bg-[#f0fdf4] border border-[#bbf7d0] text-slate-800 font-bold text-[19px] flex items-center justify-center font-num shrink-0">
-                            $
+                        <div class="w-12 h-12 rounded-full ${isDone ? 'bg-emerald-100 border-emerald-200 text-emerald-700' : 'bg-[#f0fdf4] border-[#bbf7d0] text-slate-800'} border font-bold text-[19px] flex items-center justify-center font-num shrink-0">
+                            ${isDone ? '✓' : '$'}
                         </div>
                         <div class="min-w-0">
                             <h4 class="font-bold text-[15.5px] text-slate-900 truncate">${task.title}</h4>
                             <p class="brand-text font-extrabold text-[14px] mt-0.5 font-num">+৳ ${Number(task.reward).toFixed(2)}</p>
                         </div>
                     </div>
-                    <button onclick="openTaskModal(${idx})" class="brand-bg px-4 py-2 rounded-full text-white font-bold text-[13px] active:scale-95 transition shrink-0">
-                        ভিউ / কাজ
-                    </button>
+                    ${isDone
+                        ? `<button disabled class="bg-emerald-100 text-emerald-700 border border-emerald-200 px-4 py-2 rounded-full font-extrabold text-[13px] shrink-0 cursor-not-allowed">কমপ্লিট ✓</button>`
+                        : `<button onclick="openTaskModal(${idx})" class="brand-bg px-4 py-2 rounded-full text-white font-bold text-[13px] active:scale-95 transition shrink-0">ভিউ / কাজ</button>`
+                    }
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
 
         // ==================== UPDATE ALL UI ELEMENTS ====================
@@ -1298,7 +1331,6 @@
             document.getElementById('total-tasks-count').textContent = currentUser.tasksDone || 0;
             document.getElementById('total-withdrawn').textContent = Number(currentUser.withdrawn || 0).toFixed(2);
 
-            // Wallet refer progress bar
             const refPct = Math.min(100, Math.round((refers / minRef) * 100));
             document.getElementById('wallet-refer-bar').style.width = `${refPct}%`;
             const remaining = Math.max(0, minRef - refers);
@@ -1359,49 +1391,32 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ==================== AD BLOCKER DETECTION ====================
+        // ==================== AD BLOCKER DETECTION (FIXED FALSE POSITIVES) ====================
         function detectAdBlocker() {
             return new Promise((resolve) => {
-                // 1. DOM Bait Check
+                // Only use a lightweight DOM bait check to avoid false positives in Telegram WebView
                 const bait = document.createElement('div');
                 bait.innerHTML = '&nbsp;';
-                bait.className = 'adsbox ad-banner pub_300x250 pub_300x250m pub_728x90 text-ad textAd text_ad text_ads';
+                bait.className = 'adsbox ad-banner pub_300x250';
                 bait.setAttribute('style', 'position:absolute; top:-9999px; left:-9999px; width:10px; height:10px;');
                 document.body.appendChild(bait);
 
-                setTimeout(async () => {
+                setTimeout(() => {
                     const domBlocked =
-                        bait.offsetParent === null ||
                         bait.offsetHeight === 0 ||
-                        bait.offsetWidth === 0 ||
                         window.getComputedStyle(bait).display === 'none' ||
                         window.getComputedStyle(bait).visibility === 'hidden';
                     bait.remove();
-
-                    if (domBlocked) {
-                        resolve(true);
-                        return;
-                    }
-
-                    // 2. Network/Script Bait Check (AdBlockers block adsbygoogle/ad scripts)
-                    try {
-                        await fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', {
-                            method: 'HEAD',
-                            mode: 'no-cors',
-                            cache: 'no-store'
-                        });
-                        resolve(false);
-                    } catch (err) {
-                        resolve(true);
-                    }
-                }, 150);
+                    resolve(domBlocked);
+                }, 120);
             });
         }
 
-        // Dynamic Script Loader for Monetag & Gigapub
-        function loadAdScript(src, id) {
+        // Dynamic Script Loader supporting custom attributes (required for Monetag Telegram Mini App SDK)
+        function loadAdScript(src, id, attrs = {}) {
             return new Promise((resolve, reject) => {
-                if (document.getElementById(id)) {
+                const existing = document.getElementById(id);
+                if (existing) {
                     resolve();
                     return;
                 }
@@ -1409,9 +1424,45 @@
                 s.id = id;
                 s.src = src;
                 s.async = true;
+                Object.entries(attrs).forEach(([k, v]) => s.setAttribute(k, v));
                 s.onload = () => resolve();
-                s.onerror = () => reject(new Error('Script blocked or failed'));
+                s.onerror = () => reject(new Error('Script blocked or failed to load: ' + src));
                 document.head.appendChild(s);
+            });
+        }
+
+        // Preload Monetag (Official libtl.com SDK with data-zone & data-sdk) & Gigapub scripts
+        function preloadAdScripts() {
+            if (adsConfig.monetag?.active !== false && adsConfig.monetag?.id) {
+                const mId = String(adsConfig.monetag.id).trim();
+                loadAdScript('https://libtl.com/sdk.js', `monetag-sdk-${mId}`, {
+                    'data-zone': mId,
+                    'data-sdk': `show_${mId}`
+                }).catch(() => {});
+            }
+            if (adsConfig.gigapub?.active !== false && adsConfig.gigapub?.id) {
+                const gId = String(adsConfig.gigapub.id).trim();
+                loadAdScript(`https://ad.gigapub.tech/script?id=${gId}`, `gigapub-sdk-${gId}`).catch(() => {});
+            }
+        }
+
+        // Helper to wait briefly for global ad function after script load
+        function waitForGlobalFn(fnName, timeoutMs = 4000) {
+            return new Promise((resolve, reject) => {
+                if (typeof window[fnName] === 'function') {
+                    resolve(window[fnName]);
+                    return;
+                }
+                const start = Date.now();
+                const timer = setInterval(() => {
+                    if (typeof window[fnName] === 'function') {
+                        clearInterval(timer);
+                        resolve(window[fnName]);
+                    } else if (Date.now() - start >= timeoutMs) {
+                        clearInterval(timer);
+                        reject(new Error(`Ad function ${fnName} not ready`));
+                    }
+                }, 150);
             });
         }
 
@@ -1422,34 +1473,65 @@
                 if (u) {
                     if (!u.adsWatched) u.adsWatched = {};
                     u.adsWatched[netKey] = (u.adsWatched[netKey] || 0) + 1;
-                    u.balance = Number(((u.balance || 0) + reward).toFixed(2));
-                    u.totalEarned = Number(((u.totalEarned || 0) + reward).toFixed(2));
+                    u.balance = Number(((Number(u.balance) || 0) + Number(reward)).toFixed(2));
+                    u.totalEarned = Number(((Number(u.totalEarned) || 0) + Number(reward)).toFixed(2));
                 }
                 return u;
             });
-            showToast(`অ্যাড সম্পন্ন! +৳ ${reward.toFixed(2)} যোগ হয়েছে`);
+            showBonusPopup(reward, 'অ্যাড সম্পূর্ণ হয়েছে! আপনার অ্যাকাউন্টে বোনাস যোগ করা হয়েছে।');
         }
 
-        // ==================== WATCH AD (REAL SDK + TIMER FALLBACK) ====================
+        function showBonusPopup(amount, message) {
+            document.getElementById('bonus-success-amount').textContent = `+৳ ${Number(amount).toFixed(2)}`;
+            document.getElementById('bonus-success-msg').textContent = message || 'আপনি সফলভাবে বোনাস পেয়েছেন!';
+            openModal('bonus-success-modal');
+        }
+
+        // ==================== WATCH AD (FIXED MONETAG SDK + REAL AD FLOW) ====================
         let adInterval = null;
         let isWatchingAd = false;
+        let adStartTime = 0;
+        let adVisibilityHandler = null;
+
+        function cancelActiveAdTimer(msg) {
+            clearInterval(adInterval);
+            adInterval = null;
+            isWatchingAd = false;
+            if (adVisibilityHandler) {
+                document.removeEventListener('visibilitychange', adVisibilityHandler);
+                adVisibilityHandler = null;
+            }
+            document.getElementById('ad-timer-modal').classList.add('hidden');
+            if (msg) showToast(msg);
+        }
+
         async function watchAd(netKey, networkName) {
             if (isWatchingAd) return;
 
-            // Check Ad Blocker before showing ad
-            const adBlocked = await detectAdBlocker();
-            if (adBlocked) {
-                openModal('adblock-modal');
+            const cfg = adsConfig[netKey] || { id: '', rate: 0.02, limit: 30, active: false };
+            const adId = String(cfg.id || '').trim();
+
+            if (cfg.active === false) {
+                showToast('এই অ্যাড নেটওয়ার্কটি বর্তমানে বন্ধ আছে!');
                 return;
             }
 
-            const cfg = adsConfig[netKey] || { id: '', rate: 0.02, limit: 30 };
+            if (!adId) {
+                showToast('বর্তমানে এই নেটওয়ার্কে কোনো অ্যাড চালু নেই!');
+                return;
+            }
+
             const watchedCount = currentUser.adsWatched[netKey] || 0;
             const reward = Number(cfg.rate || 0);
-            const adId = String(cfg.id || '').trim();
 
             if (watchedCount >= Number(cfg.limit)) {
                 showToast('আজকের লিমিট শেষ হয়ে গেছে!');
+                return;
+            }
+
+            const adBlocked = await detectAdBlocker();
+            if (adBlocked) {
+                openModal('adblock-modal');
                 return;
             }
 
@@ -1457,41 +1539,46 @@
 
             try {
                 // 1. ADSGRAM REAL AD
-                if (netKey === 'adsgram' && adId) {
+                if (netKey === 'adsgram') {
                     if (window.Adsgram) {
                         const AdController = window.Adsgram.init({ blockId: adId });
                         await AdController.show();
                         await grantAdReward(netKey, reward);
                         isWatchingAd = false;
                         return;
+                    } else {
+                        throw new Error('Adsgram SDK not loaded');
                     }
                 }
 
-                // 2. MONETAG REAL AD
-                if (netKey === 'monetag' && adId) {
-                    await loadAdScript(`https://niphaumeenses.net/vignette.min.js`, `monetag-sdk-${adId}`).catch(() => {});
-                    const showFn = window[`show_${adId}`];
-                    if (typeof showFn === 'function') {
-                        await showFn();
-                        await grantAdReward(netKey, reward);
-                        isWatchingAd = false;
-                        return;
-                    }
+                // 2. MONETAG REAL AD (Official Telegram Mini App SDK: libtl.com/sdk.js)
+                if (netKey === 'monetag') {
+                    await loadAdScript('https://libtl.com/sdk.js', `monetag-sdk-${adId}`, {
+                        'data-zone': adId,
+                        'data-sdk': `show_${adId}`
+                    });
+                    const showFn = await waitForGlobalFn(`show_${adId}`, 4500);
+                    await showFn();
+                    await grantAdReward(netKey, reward);
+                    isWatchingAd = false;
+                    return;
                 }
 
                 // 3. GIGAPUB REAL AD
-                if (netKey === 'gigapub' && adId) {
-                    await loadAdScript(`https://ad.gigapub.tech/script?id=${adId}`, `gigapub-sdk-${adId}`).catch(() => {});
-                    if (typeof window.showGiga === 'function') {
-                        await window.showGiga();
-                        await grantAdReward(netKey, reward);
-                        isWatchingAd = false;
-                        return;
-                    }
+                if (netKey === 'gigapub') {
+                    await loadAdScript(`https://ad.gigapub.tech/script?id=${adId}`, `gigapub-sdk-${adId}`);
+                    const showGigaFn = await waitForGlobalFn('showGiga', 4500);
+                    await showGigaFn();
+                    await grantAdReward(netKey, reward);
+                    isWatchingAd = false;
+                    return;
                 }
 
                 // 4. ADSTERRA DIRECT LINK
-                if (netKey === 'adsterra' && adId.startsWith('http')) {
+                if (netKey === 'adsterra') {
+                    if (!adId.startsWith('http')) {
+                        throw new Error('Invalid Adsterra direct link');
+                    }
                     if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
                         window.Telegram.WebApp.openLink(adId);
                     } else {
@@ -1500,41 +1587,57 @@
                 }
             } catch (err) {
                 console.warn('Real ad error or skipped:', err);
-                showToast('অ্যাড লোড হয়নি বা অ্যাড ব্লকার চালু আছে!');
+                showToast('এই মুহূর্তে অ্যাড উপলব্ধ নেই, কিছুক্ষণ পর আবার চেষ্টা করুন।');
                 isWatchingAd = false;
                 return;
             }
 
-            // Fallback / Direct Link 12s Timer Modal
+            // Direct Link Strict 15s Timer (for Adsterra)
             const modal = document.getElementById('ad-timer-modal');
             const countdownEl = document.getElementById('ad-countdown');
             const progressBar = document.getElementById('ad-progress-bar');
             document.getElementById('ad-modal-title').textContent = `${networkName} চলছে...`;
 
-            let timeLeft = 12;
-            countdownEl.textContent = timeLeft;
+            const totalSeconds = 15;
+            adStartTime = Date.now();
+            countdownEl.textContent = totalSeconds;
             progressBar.style.width = '0%';
             modal.classList.remove('hidden');
 
+            adVisibilityHandler = () => {
+                if (document.visibilityState === 'visible' && isWatchingAd) {
+                    const elapsed = (Date.now() - adStartTime) / 1000;
+                    if (elapsed < totalSeconds) {
+                        cancelActiveAdTimer('১৫ সেকেন্ড পূর্ণ না করে ব্যাক করায় অ্যাড বাতিল হয়েছে!');
+                    }
+                }
+            };
+            document.addEventListener('visibilitychange', adVisibilityHandler);
+
             clearInterval(adInterval);
             adInterval = setInterval(async () => {
-                timeLeft--;
+                const elapsed = Math.floor((Date.now() - adStartTime) / 1000);
+                const timeLeft = Math.max(0, totalSeconds - elapsed);
                 countdownEl.textContent = timeLeft;
-                progressBar.style.width = `${((12 - timeLeft) / 12) * 100}%`;
+                progressBar.style.width = `${Math.min(100, (elapsed / totalSeconds) * 100)}%`;
 
-                if (timeLeft <= 0) {
-                    clearInterval(adInterval);
-                    isWatchingAd = false;
-                    modal.classList.add('hidden');
+                if (elapsed >= totalSeconds) {
+                    cancelActiveAdTimer();
                     await grantAdReward(netKey, reward);
                 }
             }, 1000);
         }
 
-        // ==================== TASK SUBMISSION TO FIREBASE ====================
+        // ==================== TASK SUBMISSION TO FIREBASE (WITH ONE-TIME CHECK) ====================
         function openTaskModal(idx) {
             activeTaskObj = tasksList[idx];
             if (!activeTaskObj) return;
+
+            if (currentUser.completedTasks && currentUser.completedTasks[String(activeTaskObj.id)]) {
+                showToast('আপনি এই কাজটি ইতিমধ্যে সম্পন্ন করেছেন!');
+                return;
+            }
+
             selectedFileBase64 = null;
             document.getElementById('modal-task-title').textContent = activeTaskObj.title;
             document.getElementById('modal-task-reward').textContent = `+৳ ${Number(activeTaskObj.reward).toFixed(2)}`;
@@ -1579,6 +1682,13 @@
             }
             if (!activeTaskObj) return;
 
+            const taskIdKey = String(activeTaskObj.id);
+            if (currentUser.completedTasks && currentUser.completedTasks[taskIdKey]) {
+                closeModal('task-modal');
+                showToast('আপনি এই কাজটি ইতিমধ্যে জমা দিয়েছেন!');
+                return;
+            }
+
             const btn = document.getElementById('submit-proof-btn');
             btn.disabled = true;
             btn.textContent = 'জমা হচ্ছে...';
@@ -1598,6 +1708,9 @@
                     screenshot: selectedFileBase64,
                     status: 'PENDING'
                 });
+
+                // মার্ক করা হচ্ছে যাতে ইউজার একই কাজ বারবার সাবমিট করতে না পারে
+                await rtdb.ref(`users/${currentUser.uid}/completedTasks/${taskIdKey}`).set(true);
 
                 closeModal('task-modal');
                 showToast('প্রমাণ জমা হয়েছে! অ্যাডমিন অ্যাপ্রুভ করলে ব্যালেন্স যোগ হবে।');
