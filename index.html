@@ -1,9 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title id="doc-title">GR Task BD</title>
+    <title id="doc-title">Tia Earn</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Telegram WebApp SDK -->
@@ -882,6 +883,7 @@
             withdrawn: 0.00,
             tasksDone: 0,
             adsWatched: { monetag: 0, gigapub: 0, adsgram: 0, adsterra: 0 },
+            adResetAt: 0,
             claimedTargets: {},
             completedTasks: {},
             status: 'ACTIVE'
@@ -944,6 +946,52 @@
         let selectedFileBase64 = null;
         let activeTaskObj = null;
 
+        // ==================== 24-HOUR AD LIMIT AUTO-RESET HELPERS ====================
+        const AD_RESET_DURATION_MS = 24 * 60 * 60 * 1000;
+
+        async function checkAndResetAdLimit(forceSetTimer = false) {
+            const now = Date.now();
+            const resetAt = Number(currentUser.adResetAt || 0);
+            const totalWatched =
+                Number(currentUser.adsWatched?.monetag || 0) +
+                Number(currentUser.adsWatched?.gigapub || 0) +
+                Number(currentUser.adsWatched?.adsgram || 0) +
+                Number(currentUser.adsWatched?.adsterra || 0);
+
+            // ২৪ ঘণ্টা পার হয়ে গেলে চারটি অ্যাড নেটওয়ার্কের কাউন্টারই 0 করে দেওয়া হবে
+            if (resetAt > 0 && now >= resetAt) {
+                const userRef = rtdb.ref(`users/${currentUser.uid}`);
+                await userRef.transaction((u) => {
+                    if (!u) return u;
+                    const uResetAt = Number(u.adResetAt || 0);
+                    if (uResetAt > 0 && Date.now() >= uResetAt) {
+                        u.adsWatched = { monetag: 0, gigapub: 0, adsgram: 0, adsterra: 0 };
+                        u.adResetAt = 0;
+                    }
+                    return u;
+                });
+                return true;
+            }
+
+            // আগের ইউজারদের যাদের কাউন্টার > 0 কিন্তু adResetAt সেট করা নেই, তাদের জন্য ২৪ ঘণ্টার টাইমার চালু করে দেওয়া হবে
+            if ((forceSetTimer || totalWatched > 0) && totalWatched > 0 && resetAt === 0) {
+                await rtdb.ref(`users/${currentUser.uid}/adResetAt`).set(now + AD_RESET_DURATION_MS);
+            }
+            return false;
+        }
+
+        function getRemainingResetText() {
+            const resetAt = Number(currentUser.adResetAt || 0);
+            const diff = resetAt - Date.now();
+            if (diff <= 0) return 'শীঘ্রই রিসেট হবে';
+            const hrs = Math.floor(diff / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            if (hrs > 0) {
+                return `${hrs} ঘণ্টা ${mins} মিনিট পর রিসেট হবে`;
+            }
+            return `${Math.max(1, mins)} মিনিট পর রিসেট হবে`;
+        }
+
         // ==================== RENDER DYNAMIC WITHDRAW AMOUNTS ====================
         function renderWithdrawAmounts() {
             const box = document.getElementById('amount-options');
@@ -989,6 +1037,7 @@
                     withdrawn: 0,
                     tasksDone: 0,
                     adsWatched: { monetag: 0, gigapub: 0, adsgram: 0, adsterra: 0 },
+                    adResetAt: 0,
                     claimedTargets: {},
                     completedTasks: {},
                     status: 'ACTIVE',
@@ -1045,9 +1094,13 @@
                         adsgram: data.adsWatched?.adsgram || 0,
                         adsterra: data.adsWatched?.adsterra || 0
                     },
+                    adResetAt: Number(data.adResetAt || 0),
                     claimedTargets: data.claimedTargets || {},
                     completedTasks: data.completedTasks || {}
                 };
+
+                // অটোমেটিক ২৪ ঘণ্টা পর অ্যাড লিমিট রিসেট চেক
+                checkAndResetAdLimit(false);
 
                 if (currentUser.status === 'BANNED') {
                     document.getElementById('banned-overlay').classList.remove('hidden');
@@ -1057,6 +1110,11 @@
                 updateUI();
                 renderMicroTasks();
             });
+
+            // প্রতি ১ মিনিটে একবার ২৪ ঘণ্টা শেষ হলো কি না চেক করবে
+            setInterval(() => {
+                checkAndResetAdLimit(false);
+            }, 60000);
 
             // 3. Listen to Global Settings
             rtdb.ref('settings').on('value', (snapshot) => {
@@ -1391,28 +1449,48 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ==================== AD BLOCKER DETECTION (FIXED FALSE POSITIVES) ====================
+        // ==================== AD BLOCKER DETECTION (DOM + NETWORK CHECK) ====================
         function detectAdBlocker() {
-            return new Promise((resolve) => {
-                // Only use a lightweight DOM bait check to avoid false positives in Telegram WebView
+            return new Promise(async (resolve) => {
                 const bait = document.createElement('div');
                 bait.innerHTML = '&nbsp;';
                 bait.className = 'adsbox ad-banner pub_300x250';
                 bait.setAttribute('style', 'position:absolute; top:-9999px; left:-9999px; width:10px; height:10px;');
                 document.body.appendChild(bait);
 
-                setTimeout(() => {
-                    const domBlocked =
-                        bait.offsetHeight === 0 ||
-                        window.getComputedStyle(bait).display === 'none' ||
-                        window.getComputedStyle(bait).visibility === 'hidden';
-                    bait.remove();
-                    resolve(domBlocked);
-                }, 120);
+                const domBlocked = await new Promise((res) => {
+                    setTimeout(() => {
+                        const blocked =
+                            bait.offsetHeight === 0 ||
+                            window.getComputedStyle(bait).display === 'none' ||
+                            window.getComputedStyle(bait).visibility === 'hidden';
+                        bait.remove();
+                        res(blocked);
+                    }, 120);
+                });
+
+                if (domBlocked) {
+                    resolve(true);
+                    return;
+                }
+
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 2500);
+                    await fetch('https://libtl.com/sdk.js', {
+                        method: 'HEAD',
+                        mode: 'no-cors',
+                        cache: 'no-store',
+                        signal: controller.signal
+                    });
+                    clearTimeout(timer);
+                    resolve(false);
+                } catch (err) {
+                    resolve(true);
+                }
             });
         }
 
-        // Dynamic Script Loader supporting custom attributes (required for Monetag Telegram Mini App SDK)
         function loadAdScript(src, id, attrs = {}) {
             return new Promise((resolve, reject) => {
                 const existing = document.getElementById(id);
@@ -1431,7 +1509,6 @@
             });
         }
 
-        // Preload Monetag (Official libtl.com SDK with data-zone & data-sdk) & Gigapub scripts
         function preloadAdScripts() {
             if (adsConfig.monetag?.active !== false && adsConfig.monetag?.id) {
                 const mId = String(adsConfig.monetag.id).trim();
@@ -1446,7 +1523,6 @@
             }
         }
 
-        // Helper to wait briefly for global ad function after script load
         function waitForGlobalFn(fnName, timeoutMs = 4000) {
             return new Promise((resolve, reject) => {
                 if (typeof window[fnName] === 'function') {
@@ -1466,13 +1542,17 @@
             });
         }
 
-        // ==================== REWARD HELPER ====================
+        // ==================== REWARD HELPER (SETS 24-HOUR RESET TIMER) ====================
         async function grantAdReward(netKey, reward) {
             const userRef = rtdb.ref(`users/${currentUser.uid}`);
             await userRef.transaction(u => {
                 if (u) {
                     if (!u.adsWatched) u.adsWatched = {};
                     u.adsWatched[netKey] = (u.adsWatched[netKey] || 0) + 1;
+                    // ২৪ ঘণ্টা পর রিসেট হওয়ার টাইমস্ট্যাম্প সেট না থাকলে বা পার হয়ে গেলে নতুন করে ২৪ ঘণ্টা সেট হবে
+                    if (!u.adResetAt || Date.now() >= Number(u.adResetAt)) {
+                        u.adResetAt = Date.now() + AD_RESET_DURATION_MS;
+                    }
                     u.balance = Number(((Number(u.balance) || 0) + Number(reward)).toFixed(2));
                     u.totalEarned = Number(((Number(u.totalEarned) || 0) + Number(reward)).toFixed(2));
                 }
@@ -1487,7 +1567,7 @@
             openModal('bonus-success-modal');
         }
 
-        // ==================== WATCH AD (FIXED MONETAG SDK + REAL AD FLOW) ====================
+        // ==================== WATCH AD (WITH 24-HOUR AUTO-RESET CHECK) ====================
         let adInterval = null;
         let isWatchingAd = false;
         let adStartTime = 0;
@@ -1521,11 +1601,14 @@
                 return;
             }
 
+            // অ্যাড দেখার আগেই চেক করা হচ্ছে ২৪ ঘণ্টা শেষ হয়েছে কি না
+            await checkAndResetAdLimit(true);
+
             const watchedCount = currentUser.adsWatched[netKey] || 0;
             const reward = Number(cfg.rate || 0);
 
             if (watchedCount >= Number(cfg.limit)) {
-                showToast('আজকের লিমিট শেষ হয়ে গেছে!');
+                showToast(`আজকের লিমিট শেষ! ${getRemainingResetText()}`);
                 return;
             }
 
@@ -1551,7 +1634,7 @@
                     }
                 }
 
-                // 2. MONETAG REAL AD (Official Telegram Mini App SDK: libtl.com/sdk.js)
+                // 2. MONETAG REAL AD
                 if (netKey === 'monetag') {
                     await loadAdScript('https://libtl.com/sdk.js', `monetag-sdk-${adId}`, {
                         'data-zone': adId,
@@ -1587,7 +1670,12 @@
                 }
             } catch (err) {
                 console.warn('Real ad error or skipped:', err);
-                showToast('এই মুহূর্তে অ্যাড উপলব্ধ নেই, কিছুক্ষণ পর আবার চেষ্টা করুন।');
+                const isBlocked = await detectAdBlocker();
+                if (isBlocked) {
+                    openModal('adblock-modal');
+                } else {
+                    showToast('এই মুহূর্তে অ্যাড উপলব্ধ নেই, কিছুক্ষণ পর আবার চেষ্টা করুন।');
+                }
                 isWatchingAd = false;
                 return;
             }
@@ -1709,7 +1797,6 @@
                     status: 'PENDING'
                 });
 
-                // মার্ক করা হচ্ছে যাতে ইউজার একই কাজ বারবার সাবমিট করতে না পারে
                 await rtdb.ref(`users/${currentUser.uid}/completedTasks/${taskIdKey}`).set(true);
 
                 closeModal('task-modal');
